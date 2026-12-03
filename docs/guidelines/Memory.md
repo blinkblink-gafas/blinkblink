@@ -4,7 +4,7 @@ The project's running record: where things stand, what has been done, what
 is broken or fake, and what was changed and why. **Read this first; update
 it last.** Newest entries go at the top of each log.
 
-_Last updated: 19 Nov 2026_
+_Last updated: 4 Dec 2026_
 
 ## 1. Current status
 
@@ -15,7 +15,10 @@ _Last updated: 19 Nov 2026_
   to a real backend, payment provider or email service.
 - Checks on `main`: typecheck clean, 34 unit tests passing, production
   build passing (62 pages).
-- No feature branches are open; merged branches have been deleted.
+- Open pull request: `feat/seo-sitemap-structured-data` (sitemap,
+  robots.txt, structured data with Instagram and Barcelona address,
+  bilingual English / Spanish page titles and descriptions). Typecheck
+  clean, 42 unit tests passing, production build passing. Not merged.
 
 ## 2. What is a placeholder (not real yet)
 
@@ -34,6 +37,7 @@ Anything here must be replaced or confirmed before launch.
 | Brand colors | `styles/globals.css` | Matched by eye to the reference designs |
 | About page copy | `locales/en.json` → `about` | Draft text |
 | Target users and success measures | `PRD.md` | Assumptions to confirm |
+| Product ratings and review counts in search results | `lib/seo.ts` → `productJsonLd` | Come from the mock catalog. Google requires them to be real reviews shown on the page; remove `aggregateRating` or connect real reviews before launch |
 
 ## 3. Known issues and limitations
 
@@ -71,6 +75,13 @@ Anything here must be replaced or confirmed before launch.
   with `get_page_text` / JavaScript instead.
 - **Only one dev server at a time.** If `yarn dev` starts on port 3001, an
   old server is still holding 3000 — stop it first.
+- **Site address** comes from `lib/site.ts`: `NEXT_PUBLIC_SITE_URL` if
+  set, otherwise `https://www.blinkblink.es`. Canonical links, the
+  sitemap and structured data all use it, so set the variable on any
+  staging deployment to keep it from claiming the live site's URLs.
+- **`yarn build` while `yarn dev` is running breaks the dev server** (the
+  build clears files in `.next/` that the dev server needs). Restart
+  `yarn dev` afterwards.
 - **Git line endings:** the repo stores LF; Git on Windows shows
   "LF will be replaced by CRLF" warnings. They are harmless.
 
@@ -78,6 +89,7 @@ Anything here must be replaced or confirmed before launch.
 
 | Date | What | Branch / commit |
 |---|---|---|
+| 4 Dec 2026 | SEO: sitemap, robots.txt, structured data, English / Spanish titles and descriptions, site address `www.blinkblink.es` | `feat/seo-sitemap-structured-data` |
 | 19 Nov 2026 | Phase 4 merged to `main` (includes the development guidelines) | PR #3 · `abf58dd` |
 | 19 Nov 2026 | Phase 4: editorial redesign, Men / Women / Classic collections, 48-product placeholder catalog | `feat/phase4-editorial-redesign` · `2b0fbd1` |
 | 3 Oct 2026 | Development guidelines | `docs/guidelines` · `257be3d` |

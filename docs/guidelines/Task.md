@@ -92,6 +92,23 @@ Men, Women and Classic.
       `public/images/products/`
 - [x] Merged to `main` (pull request #3)
 
+## SEO for search ranking
+
+Goal: help Google find, understand and show every shoppable page.
+
+- [~] `/sitemap.xml` and `/robots.txt` generated from the catalog
+      (`lib/seo.ts`, served through `pages/api/sitemap.ts` and
+      `pages/api/robots.ts`)
+- [~] Structured data: brand (with Instagram profile and Barcelona
+      address, from `lib/site.ts`) and site on the homepage, breadcrumbs on
+      collection and product pages, fuller product data (full image URLs,
+      page URL, condition)
+- [~] Search-focused titles and descriptions for the homepage, About,
+      collections and products, in English then Spanish ("Men's Sunglasses |
+      Gafas de Sol Hombre") (`locales/en.json` → `pages`)
+- [~] Site address set to `https://www.blinkblink.es` (`lib/site.ts`);
+      `robots` and Twitter title/description/image tags on every page
+
 ## Backlog (not scheduled)
 
 Roughly in the order they unblock a real launch.
@@ -116,6 +133,8 @@ Roughly in the order they unblock a real launch.
 - [ ] Cookie consent banner (needed in the EU once analytics are added)
 - [ ] Collections (curated groups of products) and a nav link for them
 - [ ] Product reviews shown on the product page
+- [ ] Default share image and favicon (needs a brand image)
+- [ ] Submit the sitemap in Google Search Console once the site is live
 - [ ] More languages and currencies
 
 ### Quality

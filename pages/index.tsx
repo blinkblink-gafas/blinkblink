@@ -8,6 +8,7 @@ import PromoBanner from "@/components/sections/PromoBanner";
 import ShopByCategory from "@/components/sections/ShopByCategory";
 import { getFeaturedProducts, getNewProducts } from "@/lib/catalog";
 import { useTranslation } from "@/lib/i18n";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import type { Product } from "@/types/product";
 
 interface HomeProps {
@@ -20,7 +21,11 @@ const Home: NextPage<HomeProps> = ({ bestSellers, newIn }) => {
 
   return (
     <>
-      <Seo title={t.pages.home.title} description={t.pages.home.description} />
+      <Seo
+        title={t.pages.home.title}
+        description={t.pages.home.description}
+        jsonLd={[websiteJsonLd(t.common.brandName), organizationJsonLd(t.common.brandName)]}
+      />
 
       <Hero />
       <Marquee />

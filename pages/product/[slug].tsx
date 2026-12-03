@@ -15,6 +15,7 @@ import WishlistButton from "@/components/ui/WishlistButton";
 import { getProduct, listProducts, listProductSlugs } from "@/lib/catalog";
 import { getColorSwatch } from "@/lib/colors";
 import { formatTranslation, useTranslation } from "@/lib/i18n";
+import { breadcrumbJsonLd, productJsonLd } from "@/lib/seo";
 import { storeConfig } from "@/lib/storeConfig";
 import { cn, discountPercent, formatPrice } from "@/lib/utils";
 import { useAppDispatch } from "@/store/hooks";
@@ -32,30 +33,6 @@ const collectionBlock: Record<ProductCategory, string> = {
   women: "bg-accent-pink",
   classic: "bg-primary",
 };
-
-/** schema.org Product markup so search engines can show price, stock and rating. */
-function productJsonLd(product: Product) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.name,
-    description: product.description,
-    image: product.images.map((image) => image.url),
-    sku: product.id,
-    brand: { "@type": "Brand", name: "blink blink" },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: product.rating,
-      reviewCount: product.reviewCount,
-    },
-    offers: {
-      "@type": "Offer",
-      price: product.price,
-      priceCurrency: product.currency,
-      availability: product.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-    },
-  };
-}
 
 function ProductDetail({ product, related }: ProductPageProps) {
   const dispatch = useAppDispatch();
@@ -96,11 +73,31 @@ function ProductDetail({ product, related }: ProductPageProps) {
   return (
     <>
       <Seo
-        title={formatTranslation(t.pages.product.title, { name: product.name })}
-        description={product.description}
+        title={formatTranslation(t.pages.product.title, {
+          name: product.name,
+          shape: t.shapes[product.shape],
+          shapeEs: t.pages.product.shapesEs[product.shape],
+        })}
+        description={formatTranslation(t.pages.product.description, {
+          name: product.name,
+          shapeLower: t.shapes[product.shape].toLowerCase(),
+          shapeEsLower: t.pages.product.shapesEs[product.shape].toLowerCase(),
+          color: product.colors.join(" / ").toLowerCase(),
+          lens: product.lensColors.join(" / ").toLowerCase(),
+          description: product.description ?? "",
+        })
+          .replace(/\s+/g, " ")
+          .trim()}
         image={mainImage?.url}
         type="product"
-        jsonLd={productJsonLd(product)}
+        jsonLd={[
+          productJsonLd(product, t.common.brandName),
+          breadcrumbJsonLd([
+            { name: t.common.home, path: "/" },
+            { name: t.categories[product.category], path: `/category/${product.category}` },
+            { name: product.name, path: `/product/${product.slug}` },
+          ]),
+        ]}
       />
 
       <Section className="pt-4 md:pt-5 lg:pt-5">

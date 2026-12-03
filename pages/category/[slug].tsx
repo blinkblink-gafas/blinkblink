@@ -6,6 +6,7 @@ import EmptyState from "@/components/ui/EmptyState";
 import Section from "@/components/ui/Section";
 import { CATEGORY_SLUGS, listProducts } from "@/lib/catalog";
 import { formatTranslation, useTranslation } from "@/lib/i18n";
+import { breadcrumbJsonLd } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import type { LocaleStrings } from "@/types/locales";
 import type { Product } from "@/types/product";
@@ -32,8 +33,13 @@ const CategoryPage: NextPage<CategoryPageProps> = ({ slug, products }) => {
   return (
     <>
       <Seo
-        title={formatTranslation(t.pages.category.title, { category: categoryLabel })}
-        description={t.categoryPage.subtitles[slug]}
+        title={formatTranslation(t.pages.category.title, { category: t.pages.category.titles[slug] })}
+        description={t.pages.category.descriptions[slug]}
+        image={products[0]?.images[0]?.url}
+        jsonLd={breadcrumbJsonLd([
+          { name: t.common.home, path: "/" },
+          { name: categoryLabel, path: `/category/${slug}` },
+        ])}
       />
 
       <header className={cn("w-full", bannerClasses[slug])}>

@@ -28,8 +28,16 @@ yarn typecheck  # tsc --noEmit
 yarn build      # production build
 ```
 
-Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://blinkblink.com`) in production so
-canonical and Open Graph URLs are absolute.
+## SEO
+
+- The site address is `https://www.blinkblink.es` (`lib/site.ts`). Set
+  `NEXT_PUBLIC_SITE_URL` to override it, for example on a staging
+  deployment, so canonical links don't point at the live site.
+- `/sitemap.xml` and `/robots.txt` are generated from the catalog
+  (`lib/seo.ts`). New products appear in the sitemap automatically.
+- Each page passes its title, description, image and structured data
+  (schema.org JSON-LD) to `components/layout/Seo.tsx`. Page titles and
+  descriptions live in `locales/en.json` under `pages`.
 
 ## Stack
 

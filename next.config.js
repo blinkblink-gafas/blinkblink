@@ -1,6 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Search-engine files are generated from the catalog (see lib/seo.ts).
+  async rewrites() {
+    return [
+      { source: "/sitemap.xml", destination: "/api/sitemap" },
+      { source: "/robots.txt", destination: "/api/robots" },
+    ];
+  },
   images: {
     // Placeholder remote pattern for product imagery — update once real CDN/domain is confirmed.
     remotePatterns: [

@@ -250,8 +250,18 @@ export interface LocaleStrings {
   pages: {
     home: { title: string; description: string };
     about: { title: string; description: string };
-    category: { title: string };
-    product: { title: string };
+    category: {
+      title: string;
+      /** Search-result titles per collection, filled into `title`. */
+      titles: Record<"all" | ProductCategory, string>;
+      descriptions: Record<"all" | ProductCategory, string>;
+    };
+    product: {
+      title: string;
+      description: string;
+      /** Spanish frame-shape names for the bilingual search title ("Gafas de Sol Cuadradas"). */
+      shapesEs: Record<FrameShape, string>;
+    };
     cart: { title: string };
     checkout: { title: string };
     orderSuccess: { title: string };

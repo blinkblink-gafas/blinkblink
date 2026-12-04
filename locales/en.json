@@ -116,39 +116,61 @@
   },
   "pages": {
     "home": {
-      "title": "blink blink — bold eyewear",
-      "description": "blink blink — bold, playful eyewear for Gen-Z."
+      "title": "blink blink — Sunglasses for Men & Women | Gafas de Sol",
+      "description": "Bold sunglasses with UV400 protection for men & women: aviators, cat-eyes, squares and classics. Gafas de sol para hombre y mujer."
     },
     "about": {
-      "title": "About — blink blink",
-      "description": "The story behind blink blink — bold, playful, affordable eyewear."
+      "title": "blink blink — About Us | Sobre Nosotros",
+      "description": "The story behind blink blink: bold, playful sunglasses for everyone. La historia de blink blink: gafas de sol atrevidas y divertidas."
     },
     "category": {
-      "title": "{category} — blink blink"
+      "title": "blink blink — {category}",
+      "titles": {
+        "all": "All Sunglasses | Gafas de Sol Hombre y Mujer",
+        "men": "Men's Sunglasses | Gafas de Sol Hombre",
+        "women": "Women's Sunglasses | Gafas de Sol Mujer",
+        "classic": "Classic Sunglasses | Gafas de Sol Clásicas"
+      },
+      "descriptions": {
+        "all": "Shop all sunglasses for men & women with UV400 protection: aviator, square, round and cat-eye. Todas nuestras gafas de sol.",
+        "men": "Shop men's sunglasses with UV400 protection: square, aviator and rectangle frames. Gafas de sol de hombre en blink blink.",
+        "women": "Shop women's sunglasses with UV400 protection: cat-eye, oval and statement frames. Gafas de sol de mujer en blink blink.",
+        "classic": "Shop timeless classic sunglasses with UV400 protection: round, square and aviator frames. Gafas de sol clásicas en blink blink."
+      }
     },
     "product": {
-      "title": "{name} — blink blink"
+      "title": "blink blink — {name} {shape} Sunglasses | Gafas de Sol {shapeEs}",
+      "description": "{name} {shapeLower} sunglasses in {color} with {lens} lenses. {description} Gafas de sol {shapeEsLower}.",
+      "shapesEs": {
+        "square": "Cuadradas",
+        "rectangle": "Rectangulares",
+        "round": "Redondas",
+        "oval": "Ovaladas",
+        "cat-eye": "Ojo de Gato",
+        "aviator": "Aviador",
+        "geometric": "Geométricas"
+      }
     },
     "cart": {
-      "title": "Your cart — blink blink"
+      "title": "blink blink — Your cart"
     },
     "checkout": {
-      "title": "Checkout — blink blink"
+      "title": "blink blink — Checkout"
     },
     "orderSuccess": {
-      "title": "Order placed — blink blink"
+      "title": "blink blink — Order placed"
     },
     "search": {
-      "title": "Search — blink blink"
+      "title": "blink blink — Search"
     },
     "wishlist": {
-      "title": "Wishlist — blink blink"
+      "title": "blink blink — Wishlist"
     },
     "account": {
-      "title": "Account — blink blink"
+      "title": "blink blink — Account"
     },
     "notFound": {
-      "title": "Page not found — blink blink"
+      "title": "blink blink — Page not found"
     }
   },
   "categories": {

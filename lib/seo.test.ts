@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getProduct, listProductSlugs } from "@/lib/catalog";
+import { getProduct, listModelSlugs } from "@/lib/catalog";
 import {
   breadcrumbJsonLd,
   buildRobotsTxt,
@@ -64,7 +64,8 @@ describe("sitemap", () => {
   it("lists the homepage, about, every collection and every product, and no private pages", () => {
     const paths = sitemapEntries().map((entry) => entry.path);
     expect(paths).toEqual(expect.arrayContaining(["/", "/about", "/category/all", "/category/men", "/category/women", "/category/classic"]));
-    for (const slug of listProductSlugs()) expect(paths).toContain(`/product/${slug}`);
+    for (const slug of listModelSlugs()) expect(paths).toContain(`/product/${slug}`);
+    expect(paths).not.toContain("/product/soho-honey-blue");
     for (const page of ["/cart", "/checkout", "/search", "/wishlist", "/account"]) expect(paths).not.toContain(page);
     expect(new Set(paths).size).toBe(paths.length);
   });

@@ -1,4 +1,5 @@
-import { CATEGORY_SLUGS, listProducts } from "@/lib/catalog";
+import { CATEGORY_SLUGS, getModel, listModelSlugs } from "@/lib/catalog";
+import { modelSlug } from "@/lib/models";
 import { BUSINESS_ADDRESS, SOCIAL_PROFILES, absoluteUrl } from "@/lib/site";
 import type { Product } from "@/types/product";
 
@@ -53,7 +54,7 @@ export function breadcrumbJsonLd(items: BreadcrumbItem[]): JsonLd {
 
 /** Product markup so search results can show price, stock and rating. */
 export function productJsonLd(product: Product, brandName: string): JsonLd {
-  const url = absoluteUrl(`/product/${product.slug}`);
+  const url = absoluteUrl(`/product/${modelSlug(product)}`);
   return {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -63,12 +64,17 @@ export function productJsonLd(product: Product, brandName: string): JsonLd {
     sku: product.id,
     url,
     color: product.colors.join(", "),
+    // Colors of the same model share this, so search engines can group them.
+    inProductGroupWithID: product.model ?? product.slug,
     brand: { "@type": "Brand", name: brandName },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: product.rating,
-      reviewCount: product.reviewCount,
-    },
+    // Search engines reject ratings without reviews, so leave it out until there are some.
+    ...(product.reviewCount > 0 && {
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: product.rating,
+        reviewCount: product.reviewCount,
+      },
+    }),
     offers: {
       "@type": "Offer",
       url,
@@ -93,9 +99,9 @@ export function sitemapEntries(): SitemapEntry[] {
     { path: "/" },
     { path: "/about" },
     ...CATEGORY_SLUGS.map((slug) => ({ path: `/category/${slug}` })),
-    ...listProducts().map((product) => ({
-      path: `/product/${product.slug}`,
-      images: product.images.map((image) => image.url),
+    ...listModelSlugs().map((slug) => ({
+      path: `/product/${slug}`,
+      images: getModel(slug).flatMap((product) => product.images.map((image) => image.url)),
     })),
   ];
 }

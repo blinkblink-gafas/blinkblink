@@ -6,15 +6,17 @@ import { Minus, Plus, RotateCcw, ShieldCheck, Truck } from "lucide-react";
 import Seo from "@/components/layout/Seo";
 import ProductAccordion from "@/components/sections/ProductAccordion";
 import ProductCarousel from "@/components/sections/ProductCarousel";
+import ProductGallery from "@/components/sections/ProductGallery";
 import Badge from "@/components/ui/Badge";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import Button from "@/components/ui/Button";
+import ColorOptions from "@/components/ui/ColorOptions";
 import Rating from "@/components/ui/Rating";
 import Section from "@/components/ui/Section";
 import WishlistButton from "@/components/ui/WishlistButton";
-import { getProduct, listProducts, listProductSlugs } from "@/lib/catalog";
-import { getColorSwatch } from "@/lib/colors";
+import { getModel, getProduct, listModelSlugs, listProducts } from "@/lib/catalog";
 import { formatTranslation, useTranslation } from "@/lib/i18n";
+import { colorSlug, modelSlug, onePerModel, productHref } from "@/lib/models";
 import { breadcrumbJsonLd, productJsonLd } from "@/lib/seo";
 import { storeConfig } from "@/lib/storeConfig";
 import { cn, discountPercent, formatPrice } from "@/lib/utils";
@@ -23,7 +25,8 @@ import { addToCart } from "@/store/slices/cartSlice";
 import type { Product, ProductCategory } from "@/types/product";
 
 interface ProductPageProps {
-  product: Product;
+  /** Every color of the model; the first is shown until a color is picked. */
+  variants: Product[];
   related: Product[];
 }
 
@@ -34,15 +37,24 @@ const collectionBlock: Record<ProductCategory, string> = {
   classic: "bg-primary",
 };
 
-function ProductDetail({ product, related }: ProductPageProps) {
+function ProductDetail({ variants, related }: ProductPageProps) {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const t = useTranslation();
 
-  const [selectedColor, setSelectedColor] = useState(product.colors[0]);
+  // The selected color lives in the URL (?color=honey-blue) so it can be shared.
+  const colorParam = typeof router.query.color === "string" ? router.query.color : undefined;
+  const product = variants.find((variant) => colorSlug(variant) === colorParam) ?? variants[0]!;
+  const selectColor = (variant: Product) => {
+    void router.replace({ pathname: router.pathname, query: { slug: modelSlug(variant), color: colorSlug(variant) } }, undefined, {
+      shallow: true,
+      scroll: false,
+    });
+  };
+
   const [quantity, setQuantity] = useState(1);
 
-  const [mainImage, ...moreImages] = product.images;
+  const mainImage = product.images[0];
   const discount = discountPercent(product.price, product.mrp);
   const shippingAmount = formatPrice(storeConfig.freeShippingThreshold);
 
@@ -53,7 +65,7 @@ function ProductDetail({ product, related }: ProductPageProps) {
         name: product.name,
         price: product.price,
         image: mainImage?.url ?? "",
-        color: selectedColor,
+        color: product.colors[0],
         quantity,
       })
     );
@@ -95,7 +107,7 @@ function ProductDetail({ product, related }: ProductPageProps) {
           breadcrumbJsonLd([
             { name: t.common.home, path: "/" },
             { name: t.categories[product.category], path: `/category/${product.category}` },
-            { name: product.name, path: `/product/${product.slug}` },
+            { name: product.name, path: `/product/${modelSlug(product)}` },
           ]),
         ]}
       />
@@ -111,31 +123,22 @@ function ProductDetail({ product, related }: ProductPageProps) {
         />
 
         <div className="mt-4 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-12">
-          {/* Gallery: main photo, then a color-block tile (or the other photos once real ones exist). */}
-          <div className="grid grid-cols-2 gap-2 self-start">
-            {mainImage && (
-              <div className="relative col-span-2 aspect-[4/3] bg-white">
-                <Image src={mainImage.url} alt={mainImage.alt} fill priority sizes="(min-width: 1024px) 58vw, 100vw" className="object-contain p-6 md:p-10" />
-                {discount !== null && <Badge discountPercent={discount} className="absolute left-0 top-0 px-2.5 py-1.5 text-xs" />}
-              </div>
-            )}
-            {moreImages.length > 0
-              ? moreImages.map((image) => (
-                  <div key={image.url} className="relative aspect-square bg-white">
-                    <Image src={image.url} alt={image.alt} fill sizes="(min-width: 1024px) 29vw, 50vw" className="object-contain p-4" />
-                  </div>
-                ))
-              : mainImage && (
-                  <div aria-hidden="true" className={cn("relative col-span-2 aspect-[2/1]", collectionBlock[product.category])}>
-                    <Image src={mainImage.url} alt="" fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-contain p-8 photo-cutout md:p-12" />
-                  </div>
-                )}
-          </div>
+          <ProductGallery
+            key={product.id}
+            images={product.images}
+            blockClassName={collectionBlock[product.category]}
+            badge={discount !== null ? <Badge discountPercent={discount} className="absolute left-0 top-0 px-2.5 py-1.5 text-xs" /> : undefined}
+          />
 
           {/* Buy panel */}
           <div className="lg:sticky lg:top-40 lg:self-start">
             <div className="flex items-start justify-between gap-4">
-              <h1 className="font-display text-[48px] font-extrabold uppercase leading-[0.88] text-text-primary sm:text-[56px]">{product.name}</h1>
+              <div>
+                <h1 className="font-display text-[48px] font-extrabold uppercase leading-[0.88] text-text-primary sm:text-[56px]">{product.name}</h1>
+                <p className="mt-2 font-display text-xl italic lowercase text-text-secondary">
+                  {product.colors[0]} {product.lensColors[0]}
+                </p>
+              </div>
               <div className="text-right">
                 {discount !== null && product.mrp && (
                   <p className="text-small text-text-secondary line-through">{formatPrice(product.mrp, product.currency)}</p>
@@ -155,40 +158,19 @@ function ProductDetail({ product, related }: ProductPageProps) {
               </p>
             )}
 
-            <Rating
-              rating={product.rating}
-              reviewCount={product.reviewCount}
-              countLabel={formatTranslation(t.productPage.reviewsLabel, { count: product.reviewCount })}
-              className="mt-3"
-            />
+            {product.reviewCount > 0 && (
+              <Rating
+                rating={product.rating}
+                reviewCount={product.reviewCount}
+                countLabel={formatTranslation(t.productPage.reviewsLabel, { count: product.reviewCount })}
+                className="mt-3"
+              />
+            )}
 
-            {/* Color and lenses */}
-            <div className="mt-6 flex gap-2.5">
-              {product.colors.map((color) => (
-                <button
-                  key={color}
-                  type="button"
-                  onClick={() => setSelectedColor(color)}
-                  aria-label={color}
-                  aria-pressed={selectedColor === color}
-                  className={cn(
-                    "h-7 w-7 rounded-full ring-1 ring-ink/20 transition-transform",
-                    selectedColor === color ? "ring-2 ring-ink ring-offset-2 ring-offset-surface" : "hover:scale-110"
-                  )}
-                  style={{ backgroundColor: getColorSwatch(color) }}
-                />
-              ))}
+            {/* Colors of this model */}
+            <div className="mt-6">
+              <ColorOptions variants={variants} selectedId={product.id} onSelect={selectColor} />
             </div>
-            <dl className="mt-3 space-y-1 text-small text-text-secondary">
-              <div className="flex gap-1">
-                <dt>{t.productPage.colorLabel}:</dt>
-                <dd className="font-semibold text-text-primary">{selectedColor}</dd>
-              </div>
-              <div className="flex gap-1">
-                <dt>{t.productPage.lensLabel}:</dt>
-                <dd className="font-semibold text-text-primary">{product.lensColors.join(", ")}</dd>
-              </div>
-            </dl>
 
             {/* Quantity + actions */}
             <div className="mt-6 flex gap-2">
@@ -245,31 +227,36 @@ function ProductDetail({ product, related }: ProductPageProps) {
 }
 
 /**
- * Keyed by product so color, quantity and gallery state reset when moving
- * between products (e.g. via "You may also like") — Next reuses the page
+ * Keyed by model so quantity resets when moving to another model (e.g. via
+ * "You may also like") but not when switching color. Next reuses the page
  * component across same-route navigations.
  */
-const ProductPage: NextPage<ProductPageProps> = (props) => <ProductDetail key={props.product.id} {...props} />;
+const ProductPage: NextPage<ProductPageProps> = (props) => <ProductDetail key={modelSlug(props.variants[0]!)} {...props} />;
 
 export const getStaticPaths: GetStaticPaths = async () => ({
-  paths: listProductSlugs().map((slug) => ({ params: { slug } })),
+  paths: listModelSlugs().map((slug) => ({ params: { slug } })),
   // Products added after the build are rendered on first request, then cached.
   fallback: "blocking",
 });
 
 export const getStaticProps: GetStaticProps<ProductPageProps> = async ({ params }) => {
-  const product = getProduct(String(params?.slug));
+  const slug = String(params?.slug);
+  const variants = getModel(slug);
 
-  if (!product) {
+  if (variants.length === 0) {
+    // An old one-color address (/product/soho-honey-blue) → the model page with that color.
+    const product = getProduct(slug);
+    if (product) return { redirect: { destination: productHref(product), permanent: true } };
     return { notFound: true, revalidate: 60 };
   }
 
-  const related = listProducts({ category: product.category })
-    .filter((candidate) => candidate.id !== product.id)
+  const first = variants[0]!;
+  const related = onePerModel(listProducts({ category: first.category }))
+    .filter((candidate) => modelSlug(candidate) !== slug)
     .slice(0, 8);
 
   return {
-    props: { product, related },
+    props: { variants, related },
     revalidate: 60,
   };
 };

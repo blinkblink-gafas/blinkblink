@@ -6,12 +6,18 @@ import { formatPrice } from "@/lib/utils";
 import type { Product } from "@/types/product";
 
 /**
- * Description / Details / Shipping / Returns as expandable rows. Built on
+ * Description / Characteristics / Shipping / Returns as expandable rows. Built on
  * native <details>, so it works with the keyboard and screen readers without
  * extra code. Description starts open.
  */
 export default function ProductAccordion({ product }: { product: Product }) {
   const t = useTranslation();
+  const specs = [
+    { label: t.productPage.specs.shape, value: t.shapes[product.shape] },
+    { label: t.productPage.specs.frameColor, value: product.colors.join(", ") },
+    { label: t.productPage.specs.lensColor, value: product.lensColors.join(", ") },
+    { label: t.productPage.specs.features, value: product.features.join(" · ") },
+  ].filter((spec) => spec.value);
 
   return (
     <div className="border-t border-ink/15">
@@ -20,12 +26,15 @@ export default function ProductAccordion({ product }: { product: Product }) {
           <p>{product.description}</p>
         </Row>
       )}
-      <Row title={t.productPage.sections.details}>
-        <ul className="list-disc space-y-1 pl-5">
-          {product.features.map((feature) => (
-            <li key={feature}>{feature}</li>
+      <Row title={t.productPage.sections.characteristics}>
+        <dl className="divide-y divide-ink/10">
+          {specs.map(({ label, value }) => (
+            <div key={label} className="grid grid-cols-[8rem_1fr] gap-3 py-2">
+              <dt className="text-xs font-semibold uppercase tracking-[0.06em] text-text-primary">{label}</dt>
+              <dd>{value}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
       </Row>
       <Row title={t.productPage.sections.shipping}>
         <p>{formatTranslation(t.productPage.shippingText, { amount: formatPrice(storeConfig.freeShippingThreshold) })}</p>

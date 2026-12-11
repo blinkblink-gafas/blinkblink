@@ -5,15 +5,25 @@ export type ProductCategory = "men" | "women" | "classic";
 
 export type FrameShape = "square" | "rectangle" | "round" | "oval" | "cat-eye" | "aviator" | "geometric";
 
+/** Which shot a photo is. Galleries show them in this order: front, angle, side, model, detail. */
+export type ImageView = "front" | "angle" | "side" | "model" | "detail";
+
 export interface ProductImage {
   url: string;
   alt: string;
+  view?: ImageView;
 }
 
 export interface Product {
   id: string;
   slug: string;
   name: string;
+  /**
+   * Groups the colors of one frame design (see lib/models.ts). Each color is
+   * its own product with its own photos, price and stock; products sharing a
+   * `model` share one card and one page (/product/<model>?color=<color>).
+   */
+  model?: string;
   category: ProductCategory;
   price: number;
   mrp?: number; // present when the item is discounted; used for the strikethrough price

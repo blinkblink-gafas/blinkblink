@@ -1,0 +1,564 @@
+[
+  {
+    "slug": "cassis-black-grey",
+    "model": "cassis",
+    "name": "Cassis",
+    "category": "men",
+    "shape": "square",
+    "price": 25,
+    "frame": "Black",
+    "lens": "Grey",
+    "stock": null,
+    "images": [
+      {
+        "url": "/images/products/cassis/cassis-black-grey-front.jpg",
+        "view": "front",
+        "alt": "Cassis square sunglasses, black frame with grey lenses, front view"
+      },
+      {
+        "url": "/images/products/cassis/cassis-black-grey-angle.jpg",
+        "view": "angle",
+        "alt": "Cassis square sunglasses, black frame with grey lenses, angle view"
+      }
+    ]
+  },
+  {
+    "slug": "cassis-black-violet",
+    "model": "cassis",
+    "name": "Cassis",
+    "category": "men",
+    "shape": "square",
+    "price": 25,
+    "frame": "Black",
+    "lens": "Violet",
+    "stock": null,
+    "images": [
+      {
+        "url": "/images/products/cassis/cassis-black-violet-front.jpg",
+        "view": "front",
+        "alt": "Cassis square sunglasses, black frame with violet lenses, front view"
+      },
+      {
+        "url": "/images/products/cassis/cassis-black-violet-angle.jpg",
+        "view": "angle",
+        "alt": "Cassis square sunglasses, black frame with violet lenses, angle view"
+      }
+    ]
+  },
+  {
+    "slug": "cassis-black-yellow",
+    "model": "cassis",
+    "name": "Cassis",
+    "category": "men",
+    "shape": "square",
+    "price": 25,
+    "frame": "Black",
+    "lens": "Yellow",
+    "stock": null,
+    "images": [
+      {
+        "url": "/images/products/cassis/cassis-black-yellow-front.jpg",
+        "view": "front",
+        "alt": "Cassis square sunglasses, black frame with yellow lenses, front view"
+      },
+      {
+        "url": "/images/products/cassis/cassis-black-yellow-angle.jpg",
+        "view": "angle",
+        "alt": "Cassis square sunglasses, black frame with yellow lenses, angle view"
+      }
+    ]
+  },
+  {
+    "slug": "cassis-grey-purple",
+    "model": "cassis",
+    "name": "Cassis",
+    "category": "men",
+    "shape": "square",
+    "price": 25,
+    "frame": "Grey",
+    "lens": "Purple",
+    "stock": null,
+    "images": [
+      {
+        "url": "/images/products/cassis/cassis-grey-purple-front.jpg",
+        "view": "front",
+        "alt": "Cassis square sunglasses, grey frame with purple lenses, front view"
+      },
+      {
+        "url": "/images/products/cassis/cassis-grey-purple-angle.jpg",
+        "view": "angle",
+        "alt": "Cassis square sunglasses, grey frame with purple lenses, angle view"
+      }
+    ]
+  },
+  {
+    "slug": "cassis-olive-grey",
+    "model": "cassis",
+    "name": "Cassis",
+    "category": "men",
+    "shape": "square",
+    "price": 25,
+    "frame": "Olive",
+    "lens": "Grey",
+    "stock": null,
+    "images": [
+      {
+        "url": "/images/products/cassis/cassis-olive-grey-front.jpg",
+        "view": "front",
+        "alt": "Cassis square sunglasses, olive frame with grey lenses, front view"
+      },
+      {
+        "url": "/images/products/cassis/cassis-olive-grey-angle.jpg",
+        "view": "angle",
+        "alt": "Cassis square sunglasses, olive frame with grey lenses, angle view"
+      }
+    ]
+  },
+  {
+    "slug": "cassis-tortoise-blue",
+    "model": "cassis",
+    "name": "Cassis",
+    "category": "men",
+    "shape": "square",
+    "price": 25,
+    "frame": "Tortoise",
+    "lens": "Blue",
+    "stock": null,
+    "images": [
+      {
+        "url": "/images/products/cassis/cassis-tortoise-blue-front.jpg",
+        "view": "front",
+        "alt": "Cassis square sunglasses, tortoise frame with blue lenses, front view"
+      },
+      {
+        "url": "/images/products/cassis/cassis-tortoise-blue-angle.jpg",
+        "view": "angle",
+        "alt": "Cassis square sunglasses, tortoise frame with blue lenses, angle view"
+      }
+    ]
+  },
+  {
+    "slug": "norea-black-burgundy",
+    "model": "norea",
+    "name": "Norea",
+    "category": "women",
+    "shape": "oval",
+    "price": 25,
+    "frame": "Black",
+    "lens": "Burgundy",
+    "stock": null,
+    "images": [
+      {
+        "url": "/images/products/norea/norea-black-burgundy-front.jpg",
+        "view": "front",
+        "alt": "Norea oval sunglasses, black frame with burgundy lenses, front view"
+      },
+      {
+        "url": "/images/products/norea/norea-black-burgundy-angle.jpg",
+        "view": "angle",
+        "alt": "Norea oval sunglasses, black frame with burgundy lenses, angle view"
+      }
+    ]
+  },
+  {
+    "slug": "norea-honey-brown",
+    "model": "norea",
+    "name": "Norea",
+    "category": "women",
+    "shape": "oval",
+    "price": 25,
+    "frame": "Honey",
+    "lens": "Brown",
+    "stock": null,
+    "images": [
+      {
+        "url": "/images/products/norea/norea-honey-brown-front.jpg",
+        "view": "front",
+        "alt": "Norea oval sunglasses, honey frame with brown lenses, front view"
+      },
+      {
+        "url": "/images/products/norea/norea-honey-brown-angle.jpg",
+        "view": "angle",
+        "alt": "Norea oval sunglasses, honey frame with brown lenses, angle view"
+      }
+    ]
+  },
+  {
+    "slug": "norea-smoke-purple",
+    "model": "norea",
+    "name": "Norea",
+    "category": "women",
+    "shape": "oval",
+    "price": 25,
+    "frame": "Smoke",
+    "lens": "Purple",
+    "stock": null,
+    "images": [
+      {
+        "url": "/images/products/norea/norea-smoke-purple-front.jpg",
+        "view": "front",
+        "alt": "Norea oval sunglasses, smoke frame with purple lenses, front view"
+      },
+      {
+        "url": "/images/products/norea/norea-smoke-purple-angle.jpg",
+        "view": "angle",
+        "alt": "Norea oval sunglasses, smoke frame with purple lenses, angle view"
+      }
+    ]
+  },
+  {
+    "slug": "norea-tortoise-brown",
+    "model": "norea",
+    "name": "Norea",
+    "category": "women",
+    "shape": "oval",
+    "price": 25,
+    "frame": "Tortoise",
+    "lens": "Brown",
+    "stock": null,
+    "images": [
+      {
+        "url": "/images/products/norea/norea-tortoise-brown-front.jpg",
+        "view": "front",
+        "alt": "Norea oval sunglasses, tortoise frame with brown lenses, front view"
+      },
+      {
+        "url": "/images/products/norea/norea-tortoise-brown-angle.jpg",
+        "view": "angle",
+        "alt": "Norea oval sunglasses, tortoise frame with brown lenses, angle view"
+      }
+    ]
+  },
+  {
+    "slug": "palma-black-brown",
+    "model": "palma",
+    "name": "Palma",
+    "category": "men",
+    "shape": "square",
+    "price": 25,
+    "frame": "Black",
+    "lens": "Brown",
+    "stock": null,
+    "images": [
+      {
+        "url": "/images/products/palma/palma-black-brown-front.jpg",
+        "view": "front",
+        "alt": "Palma square sunglasses, black frame with brown lenses, front view"
+      },
+      {
+        "url": "/images/products/palma/palma-black-brown-angle.jpg",
+        "view": "angle",
+        "alt": "Palma square sunglasses, black frame with brown lenses, angle view"
+      }
+    ]
+  },
+  {
+    "slug": "palma-black-champagne",
+    "model": "palma",
+    "name": "Palma",
+    "category": "men",
+    "shape": "square",
+    "price": 25,
+    "frame": "Black",
+    "lens": "Champagne",
+    "stock": null,
+    "images": [
+      {
+        "url": "/images/products/palma/palma-black-champagne-front.jpg",
+        "view": "front",
+        "alt": "Palma square sunglasses, black frame with champagne lenses, front view"
+      },
+      {
+        "url": "/images/products/palma/palma-black-champagne-angle.jpg",
+        "view": "angle",
+        "alt": "Palma square sunglasses, black frame with champagne lenses, angle view"
+      }
+    ]
+  },
+  {
+    "slug": "palma-black-rose",
+    "model": "palma",
+    "name": "Palma",
+    "category": "men",
+    "shape": "square",
+    "price": 25,
+    "frame": "Black",
+    "lens": "Rose",
+    "stock": null,
+    "images": [
+      {
+        "url": "/images/products/palma/palma-black-rose-front.jpg",
+        "view": "front",
+        "alt": "Palma square sunglasses, black frame with rose lenses, front view"
+      },
+      {
+        "url": "/images/products/palma/palma-black-rose-angle.jpg",
+        "view": "angle",
+        "alt": "Palma square sunglasses, black frame with rose lenses, angle view"
+      }
+    ]
+  },
+  {
+    "slug": "palma-black-violet",
+    "model": "palma",
+    "name": "Palma",
+    "category": "men",
+    "shape": "square",
+    "price": 25,
+    "frame": "Black",
+    "lens": "Violet",
+    "stock": null,
+    "images": [
+      {
+        "url": "/images/products/palma/palma-black-violet-front.jpg",
+        "view": "front",
+        "alt": "Palma square sunglasses, black frame with violet lenses, front view"
+      },
+      {
+        "url": "/images/products/palma/palma-black-violet-angle.jpg",
+        "view": "angle",
+        "alt": "Palma square sunglasses, black frame with violet lenses, angle view"
+      }
+    ]
+  },
+  {
+    "slug": "palma-tortoise-grey",
+    "model": "palma",
+    "name": "Palma",
+    "category": "men",
+    "shape": "square",
+    "price": 25,
+    "frame": "Tortoise",
+    "lens": "Grey",
+    "stock": null,
+    "images": [
+      {
+        "url": "/images/products/palma/palma-tortoise-grey-front.jpg",
+        "view": "front",
+        "alt": "Palma square sunglasses, tortoise frame with grey lenses, front view"
+      },
+      {
+        "url": "/images/products/palma/palma-tortoise-grey-angle.jpg",
+        "view": "angle",
+        "alt": "Palma square sunglasses, tortoise frame with grey lenses, angle view"
+      }
+    ]
+  },
+  {
+    "slug": "rova-amber-brown",
+    "model": "rova",
+    "name": "Rova",
+    "category": "women",
+    "shape": "geometric",
+    "price": 25,
+    "frame": "Amber",
+    "lens": "Brown",
+    "stock": null,
+    "images": [
+      {
+        "url": "/images/products/rova/rova-amber-brown-front.jpg",
+        "view": "front",
+        "alt": "Rova geometric sunglasses, amber frame with brown lenses, front view"
+      },
+      {
+        "url": "/images/products/rova/rova-amber-brown-angle.jpg",
+        "view": "angle",
+        "alt": "Rova geometric sunglasses, amber frame with brown lenses, angle view"
+      }
+    ]
+  },
+  {
+    "slug": "rova-black-yellow",
+    "model": "rova",
+    "name": "Rova",
+    "category": "women",
+    "shape": "geometric",
+    "price": 25,
+    "frame": "Black",
+    "lens": "Yellow",
+    "stock": null,
+    "images": [
+      {
+        "url": "/images/products/rova/rova-black-yellow-front.jpg",
+        "view": "front",
+        "alt": "Rova geometric sunglasses, black frame with yellow lenses, front view"
+      },
+      {
+        "url": "/images/products/rova/rova-black-yellow-angle.jpg",
+        "view": "angle",
+        "alt": "Rova geometric sunglasses, black frame with yellow lenses, angle view"
+      },
+      {
+        "url": "/images/products/rova/rova-black-yellow-angle-2.jpg",
+        "view": "angle",
+        "alt": "Rova geometric sunglasses, black frame with yellow lenses, angle view"
+      }
+    ]
+  },
+  {
+    "slug": "rova-tortoise-green",
+    "model": "rova",
+    "name": "Rova",
+    "category": "women",
+    "shape": "geometric",
+    "price": 25,
+    "frame": "Tortoise",
+    "lens": "Green",
+    "stock": null,
+    "images": [
+      {
+        "url": "/images/products/rova/rova-tortoise-green-front.jpg",
+        "view": "front",
+        "alt": "Rova geometric sunglasses, tortoise frame with green lenses, front view"
+      },
+      {
+        "url": "/images/products/rova/rova-tortoise-green-angle.jpg",
+        "view": "angle",
+        "alt": "Rova geometric sunglasses, tortoise frame with green lenses, angle view"
+      },
+      {
+        "url": "/images/products/rova/rova-tortoise-green-angle-2.jpg",
+        "view": "angle",
+        "alt": "Rova geometric sunglasses, tortoise frame with green lenses, angle view"
+      }
+    ]
+  },
+  {
+    "slug": "rova-tortoise-pink",
+    "model": "rova",
+    "name": "Rova",
+    "category": "women",
+    "shape": "geometric",
+    "price": 25,
+    "frame": "Tortoise",
+    "lens": "Pink",
+    "stock": null,
+    "images": [
+      {
+        "url": "/images/products/rova/rova-tortoise-pink-front.jpg",
+        "view": "front",
+        "alt": "Rova geometric sunglasses, tortoise frame with pink lenses, front view"
+      },
+      {
+        "url": "/images/products/rova/rova-tortoise-pink-angle.jpg",
+        "view": "angle",
+        "alt": "Rova geometric sunglasses, tortoise frame with pink lenses, angle view"
+      }
+    ]
+  },
+  {
+    "slug": "soho-black-ocean-blue",
+    "model": "soho",
+    "name": "Soho",
+    "category": "classic",
+    "shape": "round",
+    "price": 25,
+    "frame": "Black",
+    "lens": "Ocean Blue",
+    "stock": null,
+    "images": [
+      {
+        "url": "/images/products/soho/soho-black-ocean-blue-front.jpg",
+        "view": "front",
+        "alt": "Soho round sunglasses, black frame with ocean blue lenses, front view"
+      },
+      {
+        "url": "/images/products/soho/soho-black-ocean-blue-angle.jpg",
+        "view": "angle",
+        "alt": "Soho round sunglasses, black frame with ocean blue lenses, angle view"
+      }
+    ]
+  },
+  {
+    "slug": "soho-black-purple",
+    "model": "soho",
+    "name": "Soho",
+    "category": "classic",
+    "shape": "round",
+    "price": 25,
+    "frame": "Black",
+    "lens": "Purple",
+    "stock": null,
+    "images": [
+      {
+        "url": "/images/products/soho/soho-black-purple-front.jpg",
+        "view": "front",
+        "alt": "Soho round sunglasses, black frame with purple lenses, front view"
+      },
+      {
+        "url": "/images/products/soho/soho-black-purple-angle.jpg",
+        "view": "angle",
+        "alt": "Soho round sunglasses, black frame with purple lenses, angle view"
+      }
+    ]
+  },
+  {
+    "slug": "soho-crystal-indigo-sunset",
+    "model": "soho",
+    "name": "Soho",
+    "category": "classic",
+    "shape": "round",
+    "price": 25,
+    "frame": "Crystal",
+    "lens": "Indigo Sunset",
+    "stock": null,
+    "images": [
+      {
+        "url": "/images/products/soho/soho-crystal-indigo-sunset-front.jpg",
+        "view": "front",
+        "alt": "Soho round sunglasses, crystal frame with indigo sunset lenses, front view"
+      },
+      {
+        "url": "/images/products/soho/soho-crystal-indigo-sunset-angle.jpg",
+        "view": "angle",
+        "alt": "Soho round sunglasses, crystal frame with indigo sunset lenses, angle view"
+      }
+    ]
+  },
+  {
+    "slug": "soho-honey-blue",
+    "model": "soho",
+    "name": "Soho",
+    "category": "classic",
+    "shape": "round",
+    "price": 25,
+    "frame": "Honey",
+    "lens": "Blue",
+    "stock": null,
+    "images": [
+      {
+        "url": "/images/products/soho/soho-honey-blue-front.jpg",
+        "view": "front",
+        "alt": "Soho round sunglasses, honey frame with blue lenses, front view"
+      },
+      {
+        "url": "/images/products/soho/soho-honey-blue-angle.jpg",
+        "view": "angle",
+        "alt": "Soho round sunglasses, honey frame with blue lenses, angle view"
+      }
+    ]
+  },
+  {
+    "slug": "soho-olive-brown",
+    "model": "soho",
+    "name": "Soho",
+    "category": "classic",
+    "shape": "round",
+    "price": 25,
+    "frame": "Olive",
+    "lens": "Brown",
+    "stock": null,
+    "images": [
+      {
+        "url": "/images/products/soho/soho-olive-brown-front.jpg",
+        "view": "front",
+        "alt": "Soho round sunglasses, olive frame with brown lenses, front view"
+      },
+      {
+        "url": "/images/products/soho/soho-olive-brown-angle.jpg",
+        "view": "angle",
+        "alt": "Soho round sunglasses, olive frame with brown lenses, angle view"
+      }
+    ]
+  }
+]

@@ -1,11 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { getFeaturedProducts, getNewProducts, getProduct, listProducts, listProductSlugs } from "@/lib/catalog";
-import { mockProducts } from "@/lib/mockData";
+import { allProducts, getFeaturedProducts, getNewProducts, getProduct, getModel, getModelVariants, listModelSlugs, listProducts, listProductSlugs } from "@/lib/catalog";
 
 describe("catalog", () => {
   it("lists everything for 'all' or no category", () => {
-    expect(listProducts()).toHaveLength(mockProducts.length);
-    expect(listProducts({ category: "all" })).toHaveLength(mockProducts.length);
+    expect(listProducts()).toHaveLength(allProducts.length);
+    expect(listProducts({ category: "all" })).toHaveLength(allProducts.length);
   });
 
   it("filters by category", () => {
@@ -23,13 +22,13 @@ describe("catalog", () => {
     expect(listProducts({ q: "cat-eye" }).every((p) => p.shape === "cat-eye")).toBe(true);
     expect(listProducts({ q: "aviator pink" }).map((p) => p.slug)).toEqual(["flamingo"]);
     expect(listProducts({ q: "aviator zzzz" })).toEqual([]);
-    expect(listProducts({ q: "   " })).toHaveLength(mockProducts.length);
+    expect(listProducts({ q: "   " })).toHaveLength(allProducts.length);
   });
 
   it("looks products up by slug", () => {
     expect(getProduct("midnight")?.id).toBe("p1");
     expect(getProduct("missing")).toBeUndefined();
-    expect(listProductSlugs()).toHaveLength(mockProducts.length);
+    expect(listProductSlugs()).toHaveLength(allProducts.length);
   });
 
   it("puts bestsellers first in featured products", () => {
@@ -45,7 +44,29 @@ describe("catalog", () => {
   });
 
   it("only uses the three collections", () => {
-    const categories = new Set(mockProducts.map((p) => p.category));
+    const categories = new Set(allProducts.map((p) => p.category));
     expect([...categories].sort()).toEqual(["classic", "men", "women"]);
+  });
+
+  it("groups the colors of one model, the product itself included", () => {
+    const soho = getProduct("soho-honey-blue")!;
+    expect(soho.name).toBe("Soho");
+    expect(soho.images.map((image) => image.view)).toEqual(["front", "angle"]);
+    expect(getModelVariants(soho).map((p) => p.slug)).toEqual(getModel("soho").map((p) => p.slug));
+    expect(getModel("soho")).toHaveLength(5);
+  });
+
+  it("treats a product without a model as a one-color model", () => {
+    expect(getModel("pilot").map((p) => p.slug)).toEqual(["pilot"]);
+    expect(getModel("no-such-model")).toEqual([]);
+  });
+
+  it("lists one page per model and one card per model in carousels", () => {
+    const slugs = listModelSlugs();
+    expect(slugs).toContain("soho");
+    expect(slugs).not.toContain("soho-honey-blue");
+    expect(new Set(slugs).size).toBe(slugs.length);
+    const models = getNewProducts(8).map((p) => p.model ?? p.slug);
+    expect(new Set(models).size).toBe(models.length);
   });
 });

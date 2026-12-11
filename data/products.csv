@@ -1,0 +1,31 @@
+# blink blink catalog: one row per color of a model.
+# model  = photo folder name     color = middle part of the photo name (soho-HONEY-BLUE-front.jpg)
+# frame / lens = names shown on the site     category = men | women | classic
+# shape = square | rectangle | round | oval | cat-eye | aviator | geometric
+# price in EUR (39 or 39.90)     stock = units in stock
+# Check with: yarn photos:check
+model,color,frame,lens,category,shape,price,stock
+cassis,black-grey,Black,Grey,men,square,25,
+cassis,black-violet,Black,Violet,men,square,25,
+cassis,black-yellow,Black,Yellow,men,square,25,
+cassis,grey-purple,Grey,Purple,men,square,25,
+cassis,olive-grey,Olive,Grey,men,square,25,
+cassis,tortoise-blue,Tortoise,Blue,men,square,25,
+norea,black-burgundy,Black,Burgundy,women,oval,25,
+norea,honey-brown,Honey,Brown,women,oval,25,
+norea,smoke-purple,Smoke,Purple,women,oval,25,
+norea,tortoise-brown,Tortoise,Brown,women,oval,25,
+palma,black-brown,Black,Brown,men,square,25,
+palma,black-champagne,Black,Champagne,men,square,25,
+palma,black-rose,Black,Rose,men,square,25,
+palma,black-violet,Black,Violet,men,square,25,
+palma,tortoise-grey,Tortoise,Grey,men,square,25,
+rova,amber-brown,Amber,Brown,women,geometric,25,
+rova,black-yellow,Black,Yellow,women,geometric,25,
+rova,tortoise-green,Tortoise,Green,women,geometric,25,
+rova,tortoise-pink,Tortoise,Pink,women,geometric,25,
+soho,black-ocean-blue,Black,Ocean Blue,classic,round,25,
+soho,black-purple,Black,Purple,classic,round,25,
+soho,crystal-indigo-sunset,Crystal,Indigo Sunset,classic,round,25,
+soho,honey-blue,Honey,Blue,classic,round,25,
+soho,olive-brown,Olive,Brown,classic,round,25,

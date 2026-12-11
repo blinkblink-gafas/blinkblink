@@ -111,7 +111,18 @@
       "description": "Description",
       "details": "Details",
       "shipping": "Shipping",
-      "returns": "Returns"
+      "returns": "Returns",
+      "characteristics": "Characteristics"
+    },
+    "colorOption": "{frame} frame, {lens} lenses",
+    "colorCount": "{count} colors",
+    "galleryLabel": "Product photos",
+    "photoOf": "Photo {index} of {total}",
+    "specs": {
+      "shape": "Shape",
+      "frameColor": "Frame color",
+      "lensColor": "Lens color",
+      "features": "Features"
     }
   },
   "pages": {

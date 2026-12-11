@@ -138,16 +138,42 @@ Photos are set in exactly two places:
 | Hero, promo banner, editorial tile | `siteImages` in `lib/images.ts` | Free Unsplash placeholders ([license](https://unsplash.com/license)) |
 | Men / Women / Classic tiles | `siteImages.categories` in `lib/images.ts` | Reuse product photos |
 
-To add or change a product photo:
+### Product photos
 
-1. Put the file in `public/images/products/`, named after the product slug,
-   e.g. `public/images/products/midnight-1.jpg`. Square or 2:1, at least
-   1200px wide, frame centered on a **pure white** background, front view
-   first.
-2. In `lib/mockData.ts`, replace that product's `images` entry:
-   `images: [{ url: "/images/products/midnight-1.jpg", alt: "…" }, …]`.
-   The first image shows on cards; extra images appear in the product
-   page gallery.
+Real product photos live in one folder per model, one file per color and
+view:
+
+```
+public/images/products/<model>/<model>-<frame>-<lens>-<view>.jpg
+
+public/images/products/soho/soho-honey-blue-front.jpg
+public/images/products/soho/soho-honey-blue-angle.jpg
+public/images/products/rova/rova-black-yellow-angle-2.jpg   ← second shot of a view
+```
+
+| Rule | |
+|---|---|
+| Names | lowercase, hyphens, start with the folder (model) name |
+| Color | frame color, then lens color: `tortoise-green`, `crystal-indigo-sunset`. Use the same word for the same color everywhere (`tortoise`, not `tortoiseshell`) |
+| View | one of `front` (required), `angle` (three-quarter, recommended), `side` (profile), `model` (worn), `detail` (close-up). Extra shots: `angle-2` |
+| Photo | square, at least 1200×1200 (1600 ideal), white background, frame filling about the same width in every photo |
+
+Each color also needs a row in **`data/products.csv`** (open it in Excel or
+Google Sheets): model, color, frame and lens names, category, shape, price,
+stock.
+
+Then run:
+
+```bash
+yarn photos         # converts PNG/WebP/non-square photos to square JPGs (≈1.2 MB → ≈60 KB) and checks everything
+yarn photos:check   # checks only: bad names, missing front photos, photos with no sheet row, empty columns
+```
+
+You can drop in PNGs straight from the camera; `yarn photos` converts them.
+
+The older single photos (`public/images/products/<slug>-1.jpg`) belong to the
+48 mock products in `lib/mockData.ts`. They'll go once the real catalog
+replaces the mock one.
 
 For other photos, put the file in `public/images/` and change the `url` in
 `lib/images.ts` (e.g. `url: "/images/hero.jpg"`). No component code

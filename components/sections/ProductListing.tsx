@@ -10,6 +10,7 @@ import ProductCard from "@/components/ui/ProductCard";
 import { FRAME_SHAPES, SORT_OPTIONS, applyFilters, collectValues, countActiveFilters, paginate, priceBounds } from "@/lib/filters";
 import { formatTranslation, useTranslation } from "@/lib/i18n";
 import { storeConfig } from "@/lib/storeConfig";
+import { onePerModel } from "@/lib/models";
 import { useUrlFilters } from "@/lib/useUrlFilters";
 import { cn } from "@/lib/utils";
 import type { SortOption } from "@/types/filters";
@@ -44,7 +45,8 @@ export default function ProductListing({ products, showEditorialTile = false }: 
     [products]
   );
 
-  const filtered = useMemo(() => applyFilters(products, filters), [products, filters]);
+  // Filter and sort per color, then show one card per model, opening on its best-matching color.
+  const filtered = useMemo(() => onePerModel(applyFilters(products, filters)), [products, filters]);
   const pageOfProducts = paginate(filtered, filters.page, storeConfig.productsPerPage);
   const activeCount = countActiveFilters(filters);
   const tabShapes = FRAME_SHAPES.filter((shape) => options.shapes.includes(shape));

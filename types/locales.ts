@@ -149,7 +149,12 @@ export interface LocaleStrings {
     increaseQuantity: string;
     relatedHeading: AccentHeading;
     youSave: string;
-    sections: { description: string; details: string; shipping: string; returns: string };
+    colorOption: string;
+    colorCount: string;
+    galleryLabel: string;
+    photoOf: string;
+    sections: { description: string; details: string; characteristics: string; shipping: string; returns: string };
+    specs: { shape: string; frameColor: string; lensColor: string; features: string };
     shippingText: string;
     returnsText: string;
     trust: {

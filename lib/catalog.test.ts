@@ -51,7 +51,7 @@ describe("catalog", () => {
   it("groups the colors of one model, the product itself included", () => {
     const soho = getProduct("soho-honey-blue")!;
     expect(soho.name).toBe("Soho");
-    expect(soho.images.map((image) => image.view)).toEqual(["front", "angle"]);
+    expect(soho.images.map((image) => image.view)).toEqual(["front", "angle", "model"]);
     expect(getModelVariants(soho).map((p) => p.slug)).toEqual(getModel("soho").map((p) => p.slug));
     expect(getModel("soho")).toHaveLength(5);
   });

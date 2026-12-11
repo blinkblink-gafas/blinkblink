@@ -60,11 +60,15 @@ export function parsePhotoName(model, fileName) {
   return { color: parts.join("-"), view, ext };
 }
 
-/** Square, white-padded, at most MAX_SIZE, progressive JPG. Returns the new path. */
-async function convert(file, ext) {
+/**
+ * Square, at most MAX_SIZE, progressive JPG. Product shots are padded with
+ * their own background; worn (model) photos are cropped to a square instead,
+ * keeping the most interesting part. Returns the new path.
+ */
+async function convert(file, ext, view) {
   const input = await readFile(file);
   const meta = await sharp(input).metadata();
-  const side = Math.min(Math.max(meta.width, meta.height), MAX_SIZE);
+  const side = Math.min(view === "model" ? Math.min(meta.width, meta.height) : Math.max(meta.width, meta.height), MAX_SIZE);
   const isFinal = ext === "jpg" && meta.width === meta.height && meta.width <= MAX_SIZE;
   if (isFinal) return null;
 
@@ -75,7 +79,7 @@ async function convert(file, ext) {
   const output = await sharp(input)
     .rotate()
     .flatten({ background })
-    .resize(side, side, { fit: "contain", background })
+    .resize(side, side, view === "model" ? { fit: "cover", position: sharp.strategy.attention } : { fit: "contain", background })
     .jpeg({ quality: JPEG_QUALITY, mozjpeg: true })
     .toBuffer();
 
@@ -126,7 +130,7 @@ async function main() {
       if (!parsed.color.includes("-")) warnings.push(`${rel(file)}: color "${parsed.color}" has one word; name both frame and lens, e.g. ${model}-tortoise-grey-${parsed.view}.jpg`);
 
       if (!checkOnly) {
-        const result = await convert(file, parsed.ext);
+        const result = await convert(file, parsed.ext, parsed.view);
         if (result) {
           converted += 1;
           savedBytes += result.before - result.after;
@@ -181,7 +185,7 @@ async function main() {
         .map(({ url, view }) => ({
           url,
           view,
-          alt: `${name} ${shape.replace("-", " ")} sunglasses, ${row.frame.toLowerCase()} frame with ${row.lens.toLowerCase()} lenses, ${view} view`,
+          alt: `${name} ${shape.replace("-", " ")} sunglasses, ${row.frame.toLowerCase()} frame with ${row.lens.toLowerCase()} lenses, ${view === "model" ? "worn by a model" : `${view} view`}`,
         }));
       return {
         slug: `${row.model}-${row.color}`,

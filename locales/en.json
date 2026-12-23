@@ -40,12 +40,28 @@
     }
   },
   "hero": {
-    "heading": {
-      "lineOne": "More than eyewear.",
-      "lineTwo": "It's a vibe."
-    },
-    "subtext": "Stylish. Bold. Made for your everyday.",
-    "cta": "Shop now"
+    "label": "Featured collections",
+    "goToSlide": "Show slide {number} of {total}",
+    "slides": {
+      "women": {
+        "lineOne": "More than eyewear.",
+        "lineTwo": "It's a vibe.",
+        "subtext": "Stylish. Bold. Made for your everyday.",
+        "cta": "Shop now"
+      },
+      "men": {
+        "lineOne": "Premium Eyewear for",
+        "lineTwo": "Modern Lifestyles.",
+        "subtext": "Timeless styles. All-day comfort. Built for today.",
+        "cta": "Shop now"
+      },
+      "gifts": {
+        "lineOne": "This Season,",
+        "lineTwo": "Gift Style.",
+        "subtext": "Modern eyewear for the ones who inspire you.",
+        "cta": "Shop Gifts"
+      }
+    }
   },
   "shopByCategory": {
     "heading": {
@@ -294,6 +310,11 @@
       "cart": "Cart",
       "account": "Account"
     },
+    "social": {
+      "label": "Follow us",
+      "instagram": "blink blink on Instagram (opens in a new tab)",
+      "linkedin": "blink blink on LinkedIn (opens in a new tab)"
+    },
     "copyright": "© {year} blink blink. All rights reserved."
   },
   "about": {
@@ -326,19 +347,83 @@
       "accent": "best-sellers"
     }
   },
-  "promo": {
+  "storeBanner": {
     "heading": {
-      "lineOne": "Wear Your",
-      "lineTwo": "Personality"
+      "lead": "Visit Our",
+      "accent": "Store",
+      "trail": "today"
     },
-    "cta": "Explore Collection"
+    "address": "Carrer de la Portaferrissa, 28, Ciutat Vella, 08002, Barcelona, Spain",
+    "mapsSearch": "blink blink, Carrer de la Portaferrissa, 28, 08002 Barcelona",
+    "directions": "Get directions on Google Maps (opens in a new tab)"
+  },
+  "testimonials": {
+    "heading": {
+      "lead": "Real people.",
+      "accent": "Real blinks."
+    },
+    "intro": "Straight from the people wearing them,\nin Barcelona and beyond.",
+    "rating": "{rating} out of 5 stars",
+    "inStore": "Bought in store",
+    "online": "Ordered online",
+    "wearing": "Wearing",
+    "items": [
+      {
+        "name": "Laia M.",
+        "place": "Barcelona",
+        "channel": "store",
+        "rating": 5,
+        "model": "cassis",
+        "quote": "Popped in on my way down Portaferrissa just to look and ended up trying on half the wall. The guy helping me was honest about which ones didn't suit me, which I really appreciated. Went home with the Cassis and I wear them every day."
+      },
+      {
+        "name": "Marc R.",
+        "place": "Girona",
+        "channel": "online",
+        "rating": 4,
+        "model": "rova",
+        "quote": "Really happy with the Rova in amber. They feel sturdier than I expected for the price. Four stars only because they sat a bit tight at first, but after a week they're perfect."
+      },
+      {
+        "name": "Sofia P.",
+        "place": "Milan",
+        "channel": "store",
+        "rating": 5,
+        "model": "soho",
+        "quote": "We found the shop by accident and it's honestly one of the prettiest stores I've been in. Bought the Soho in honey blue and got two compliments before we'd even left the street."
+      },
+      {
+        "name": "Jordi T.",
+        "place": "Barcelona",
+        "channel": "online",
+        "rating": 4,
+        "model": "palma",
+        "quote": "Lenses are properly dark for the beach and the frame doesn't look cheap at all. Took a couple of days longer to arrive than I'd hoped, but they were worth the wait."
+      },
+      {
+        "name": "Emma K.",
+        "place": "Berlin",
+        "channel": "store",
+        "rating": 5,
+        "model": "norea",
+        "quote": "Bought the burgundy Norea on holiday last summer and they've survived a whole year rattling around in my bag. People still ask me where they're from."
+      },
+      {
+        "name": "Nil S.",
+        "place": "Sabadell",
+        "channel": "online",
+        "rating": 4,
+        "model": "rova",
+        "quote": "Ordered a pair as a gift for my girlfriend and she hasn't taken them off since. Took me a while to choose between colours on the site, more photos of them being worn would help."
+      }
+    ]
   },
   "newsletter": {
-    "heading": "Join the Blink Club",
-    "body": "Get exclusive drops, offers and style inspiration.",
+    "heading": "Don't blink.\nYou might miss it.",
+    "body": "New shades. Fresh drops. Exclusive perks.\nBe the first to know when something cool lands.",
     "emailLabel": "Email address",
     "placeholder": "Enter your email address",
-    "submit": "Subscribe",
+    "submit": "Get in the loop",
     "success": "You're in! Watch your inbox for the next drop.",
     "invalidEmail": "Enter a valid email address"
   },

@@ -4,8 +4,9 @@ import Hero from "@/components/sections/Hero";
 import Marquee from "@/components/sections/Marquee";
 import NewsletterSignup from "@/components/sections/NewsletterSignup";
 import ProductCarousel from "@/components/sections/ProductCarousel";
-import PromoBanner from "@/components/sections/PromoBanner";
 import ShopByCategory from "@/components/sections/ShopByCategory";
+import StoreBanner from "@/components/sections/StoreBanner";
+import Testimonials from "@/components/sections/Testimonials";
 import { getFeaturedProducts, getNewProducts } from "@/lib/catalog";
 import { useTranslation } from "@/lib/i18n";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
@@ -38,7 +39,8 @@ const Home: NextPage<HomeProps> = ({ bestSellers, newIn }) => {
       />
       <ShopByCategory />
       <ProductCarousel id="new-in-heading" products={newIn} heading={t.newIn.heading} />
-      <PromoBanner />
+      <StoreBanner />
+      <Testimonials />
       <NewsletterSignup />
     </>
   );

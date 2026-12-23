@@ -4,7 +4,7 @@ Next.js storefront for blink blink eyewear, styled as a clean editorial
 store (condensed uppercase headlines, white product tiles on a light-gray
 page, square buttons) in the blink blink colors. Live so far: a homepage
 (full-width photo hero, scrolling selling-points strip, best-sellers and
-new-in carousels, Men / Women / Classic collection tiles, promo banner,
+new-in carousels, Men / Women / Classic collection tiles, store banner,
 newsletter signup), collection listings with shape tabs, a "Filter and sort"
 panel (sort, price slider, frame/lens color, shape, stock) and pagination,
 product pages, search, a slide-in cart
@@ -93,7 +93,7 @@ pages/                index, about, account (placeholder), cart, wishlist,
 components/layout/     Navbar (search, wishlist, cart), Footer, CartDrawer,
                        Seo (meta/OG/JSON-LD), Layout (wraps every page)
 components/sections/   Hero, Marquee, ProductCarousel, ShopByCategory,
-                       PromoBanner, NewsletterSignup, ProductGrid,
+                       StoreBanner, NewsletterSignup, ProductGrid,
                        ProductListing (+ FilterSidebar), ProductAccordion
 components/ui/         Button, Badge, Rating, Section, SectionHeading,
                        BrandLogo, Breadcrumbs, Pagination, PriceRangeSlider,
@@ -135,7 +135,7 @@ Photos are set in exactly two places:
 | What | Where | Current source |
 |---|---|---|
 | Product photos (48 products) | each product's `images` in `lib/mockData.ts` | blink blink's own photos in `public/images/products/` |
-| Hero, promo banner, editorial tile | `siteImages` in `lib/images.ts` | Free Unsplash placeholders ([license](https://unsplash.com/license)) |
+| Editorial tile | `siteImages` in `lib/images.ts` | Free Unsplash placeholders ([license](https://unsplash.com/license)) |
 | Men / Women / Classic tiles | `siteImages.categories` in `lib/images.ts` | Reuse product photos |
 
 ### Product photos

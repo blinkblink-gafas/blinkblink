@@ -27,7 +27,7 @@ describe("structured data", () => {
   it("describes the brand and the site", () => {
     expect(organizationJsonLd("blink blink")).toMatchObject({ "@type": "Organization", name: "blink blink", url: `${SITE_URL}/` });
     expect(organizationJsonLd("blink blink")).toMatchObject({
-      sameAs: ["https://www.instagram.com/blinkblink.es/"],
+      sameAs: ["https://www.instagram.com/blinkblink.es/", "https://www.linkedin.com/company/blinkblink-es/"],
       address: { "@type": "PostalAddress", ...BUSINESS_ADDRESS },
     });
     expect(websiteJsonLd("blink blink")).toMatchObject({ "@type": "WebSite", name: "blink blink", url: `${SITE_URL}/` });

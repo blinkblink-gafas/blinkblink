@@ -19,7 +19,7 @@ writes down the system so new screens match.
    white tiles, never covered by text.
 3. **Color means something.** Yellow = brand (announcement bar, logo,
    Classic). Pink = sale, savings, counts, accent words, Women. Blue = Men.
-   Orange = promo banner. Black = primary action, footer, marquee.
+   Orange = "Limited" badge. Black = primary action, footer, marquee.
 4. **One primary action per view.** Black "Add to Cart" is primary; yellow
    "Buy Now" is secondary; everything else is a quiet text link or icon.
 5. **Square and sharp.** Square corners on cards, buttons, banners and
@@ -36,9 +36,9 @@ Phase 4.
 | Token (Tailwind) | Value | Use |
 |---|---|---|
 | `primary` | `#F7E420` yellow | Announcement bar, logo block, secondary button, Classic tile and banner, hero accent line, footer headings |
-| `accent-pink` (= `secondary`) | `#F82B9A` pink | Accent words in headings, sale price, discount badge, "You save", count bubbles, Women tile and banner, newsletter block |
+| `accent-pink` (= `secondary`) | `#F82B9A` pink | Accent words in headings, sale price, discount badge, "You save", count bubbles, Women tile and banner |
 | `accent-blue` | `#06ABE9` blue | Men tile and banner, "New" badge |
-| `accent-orange` | `#FF7A1A` orange | Promo banner, "Limited" badge |
+| `accent-orange` | `#FF7A1A` orange | "Limited" badge |
 | `ink` (= `black`) | `#151311` near-black | Primary button, footer, marquee strip, "All Styles" banner, text |
 | `white` | `#FFFFFF` | Product tiles, panels, drawers |
 | `surface` (= `background`) | `#F5F3F1` warm light gray | **Page background** and header |
@@ -101,20 +101,23 @@ Rules:
 
 | Component | Rules |
 |---|---|
-| **Header** (`Navbar`) | Yellow announcement bar (store policies from `storeConfig`). Light row: logo left, search / account / wishlist / cart icons right (outline, ink). Second row on desktop: uppercase collection links, active one underlined. Phone: menu button opens a full list. Sticky. |
+| **Header** (`Navbar`) | Yellow announcement bar (store policies from `storeConfig`). One light row: logo and uppercase collection links (active one underlined) on the left, search / account / wishlist / cart icons right (outline, ink). Phone: menu button opens a full list. Sticky. |
 | **Footer** | Ink background, logo and tagline, link columns with yellow uppercase headings, copyright row. Only links to pages that exist. |
 | **Button** | Square, uppercase, semibold. `primary` = ink / white. `secondary` = yellow / ink. `ghost` = white with a hairline ring. `accent` = pink. Sizes `sm` / `md` / `lg`. |
 | **Text link CTA** | Uppercase label with a 2px underline ("SHOP NOW"). Used on photos and banners instead of a button. |
 | **Product card** | White tile, 12–16px padding, photo `object-contain` on white (4:3). One badge top-left (Sold out / discount / status). Heart and bag icons top-right (40px tap targets). Color dot centered under the photo. Bottom row: name (display, uppercase) + color (small uppercase gray) left; price right, pink when discounted with the old price struck through above it. No rating, no full-width button. |
 | **Carousel** | `SectionHeading` with "View all" and back / forward chevrons; cards scroll sideways with snap. |
-| **Collection tile** | 4:5 color block (Men blue, Women pink, Classic yellow) with a cut-out frame photo; collection name huge in the bottom-left, one-line tagline, arrow. |
+| **Collection tile** | Square color block (Men blue, Women pink, Classic yellow): cut-out frame photo centered in the space above, collection name large in the bottom-left, one-line tagline, arrow. |
 | **Collection banner** | Full-width color block at the top of a listing page with the collection name huge in the bottom-left and a subtitle. |
 | **Editorial tile** | Photo with a dark fade and a two-line display headline, 2×2 cells inside the product grid on page 1. Decorative, not a link. |
 | **Badge** | Small square chip, uppercase 10px. Discount = pink "-20%". New = blue, Bestseller = yellow, Limited = orange, Sold out = ink. One per card. |
 | **Shape tabs** | Uppercase text tabs on a hairline; active = ink with a 2px underline. |
 | **Filter and sort** | One button opens a right-hand slide-in panel (all screen sizes): sort options, then price, frame color, lens color, shape, availability; "Show N results" at the bottom. |
 | **Product page** | Left: main photo on white, then a collection-color tile (or more photos). Right, sticky on desktop: name + price on one line, savings, rating, color swatches, "Color" and "Lenses", quantity + Add to Cart + heart in one row, Buy Now, three trust icons, then expandable Description / Details / Shipping / Returns. |
-| **Marquee** | Ink strip under the hero; selling points in display uppercase separated by yellow sparkles, scrolling slowly. Stops for reduced motion. |
+| **Marquee** | Ink strip under the hero; selling points in display uppercase separated by yellow sparkles, scrolling slowly in a loop for everyone, even with reduced motion on (owner's choice). Pauses on mouse hover. |
+| **Store banner** | The owner's store banner (`store.png`, 1920 × 673, words part of the picture) above the newsletter, full width, scaled to the screen width. On phones (under 768px) only the middle half shows (25% cut off each side) so the banner is taller and the address is readable. No animation and no hover effect (owner's choice). Opens the address in Google Maps. |
+| **Testimonials** | White full-width section under the store banner. Headline "REAL PEOPLE. *REAL BLINKS.*" and a two-line intro, with black square arrows on the right (640px up). Square light cards scroll sideways (1 / 2 / 3 per view): big quote mark in a brand color (yellow, pink, blue, orange in turn), ink stars (4 or 5), quote, then name in display uppercase with city and "Bought in store" / "Ordered online" beside a short bar in the card's color (no avatar), then a white "Wearing" strip with the frame photo linking to that product. Thin ink progress line under the row. No stock faces. |
+| **Newsletter** | Full-width yellow band right under the store banner and above the footer (no gap). Two-line display heading "Don't blink. / You might miss it.", two-line body, underlined ink email field with a "Get in the loop →" text button. All ink on yellow. |
 | **Form fields** | Square. Underlined fields on color blocks (newsletter, search); hairline-ring fields elsewhere; ink on focus; pink message on error. |
 | **Drawers / overlays** | White panel sliding in over a `bg-ink/50` backdrop. |
 | **Empty states** | Use `EmptyState`: heading, one line of help, one button forward. |
@@ -125,7 +128,7 @@ Rules:
   white** background, evenly lit. No other brands' logos. Square or 2:1.
 - **Cut-outs:** photos placed on a color block use `photo-cutout`, which
   removes a white background.
-- **Lifestyle photos:** hero, promo banner and editorial tile — a person
+- **Lifestyle photos:** hero banners and editorial tile — a person
   wearing sunglasses, natural light. Subject placed so headline text does
   not cover the frames.
 - No doodles or tilted sticker text (retired with the old look). The only

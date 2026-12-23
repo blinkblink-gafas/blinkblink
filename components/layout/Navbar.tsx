@@ -24,8 +24,9 @@ const navigation: Array<{ key: keyof LocaleStrings["navbar"]["links"]; href: str
 ];
 
 /**
- * Site header: yellow announcement bar, then logo + icon buttons, then the
- * collection links on their own row (desktop) or behind a menu button (phone).
+ * Site header: yellow announcement bar, then one row with the logo and
+ * collection links on the left and icon buttons on the right. Phones get a
+ * menu button in place of the links.
  */
 export default function Navbar({ cartCount }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
@@ -84,9 +85,26 @@ export default function Navbar({ cartCount }: NavbarProps) {
             >
               {isOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
-            <Link href="/" aria-label={t.navbar.aria.home}>
+            <Link href="/" aria-label={t.navbar.aria.home} className="shrink-0">
               <BrandLogo />
             </Link>
+
+            {/* Collection links sit on the logo's line; phones use the menu button instead. */}
+            <div className="ml-4 hidden items-center gap-4 md:flex lg:ml-10 lg:gap-7">
+              {navigation.map(({ key, href }) => (
+                <Link
+                  key={key}
+                  href={href}
+                  aria-current={isActive(href) ? "page" : undefined}
+                  className={cn(
+                    "whitespace-nowrap border-b-2 py-1 text-xs font-semibold uppercase tracking-[0.08em] text-ink transition-colors",
+                    isActive(href) ? "border-ink" : "border-transparent hover:border-ink/40"
+                  )}
+                >
+                  {t.navbar.links[key]}
+                </Link>
+              ))}
+            </div>
           </div>
 
           <div className="-mr-2 flex items-center">
@@ -121,22 +139,6 @@ export default function Navbar({ cartCount }: NavbarProps) {
               {itemCount > 0 && <CountBadge count={itemCount} />}
             </button>
           </div>
-        </div>
-
-        <div className="hidden h-11 items-center gap-7 md:flex">
-          {navigation.map(({ key, href }) => (
-            <Link
-              key={key}
-              href={href}
-              aria-current={isActive(href) ? "page" : undefined}
-              className={cn(
-                "border-b-2 py-1 text-xs font-semibold uppercase tracking-[0.08em] text-ink transition-colors",
-                isActive(href) ? "border-ink" : "border-transparent hover:border-ink/40"
-              )}
-            >
-              {t.navbar.links[key]}
-            </Link>
-          ))}
         </div>
       </nav>
 

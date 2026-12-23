@@ -60,9 +60,10 @@ export interface LocaleStrings {
   /** Display names for every category slug, including the "all" listing. */
   categories: Record<"all" | ProductCategory, string>;
   hero: {
-    heading: { lineOne: string; lineTwo: string };
-    subtext: string;
-    cta: string;
+    label: string;
+    goToSlide: string;
+    /** The words printed on each banner image. Shown as real text on phones; read by screen readers and Google everywhere. */
+    slides: Record<"women" | "men" | "gifts", { lineOne: string; lineTwo: string; subtext: string; cta: string }>;
   };
   shopByCategory: {
     heading: AccentHeading;
@@ -89,9 +90,36 @@ export interface LocaleStrings {
     lineOne: string;
     lineTwo: string;
   };
-  promo: {
-    heading: { lineOne: string; lineTwo: string };
-    cta: string;
+  /** Store banner above the newsletter (StoreBanner). The words printed on the picture, read by screen readers and Google. */
+  storeBanner: {
+    heading: { lead: string; accent: string; trail: string };
+    address: string;
+    /** What the banner's Google Maps link searches for: the shop's name and address, so it opens the blink blink listing. */
+    mapsSearch: string;
+    directions: string;
+  };
+  /**
+   * Customer reviews on the homepage (Testimonials). PLACEHOLDER: sample
+   * reviews; replace with real ones before launch. `model` is the frame's
+   * model slug (e.g. "cassis"), used for the "Wearing" link and photo.
+   */
+  testimonials: {
+    heading: AccentHeading;
+    intro: string;
+    /** Screen-reader text for the stars, e.g. "{rating} out of 5 stars". */
+    rating: string;
+    inStore: string;
+    online: string;
+    wearing: string;
+    items: Array<{
+      name: string;
+      place: string;
+      /** "store" or "online". */
+      channel: string;
+      rating: number;
+      model: string;
+      quote: string;
+    }>;
   };
   newsletter: {
     heading: string;
@@ -238,6 +266,11 @@ export interface LocaleStrings {
       wishlist: string;
       cart: string;
       account: string;
+    };
+    social: {
+      label: string;
+      instagram: string;
+      linkedin: string;
     };
     copyright: string;
   };

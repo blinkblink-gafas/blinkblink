@@ -1,4 +1,4 @@
-import { Crown } from "lucide-react";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 export interface BrandLogoProps {
@@ -8,26 +8,20 @@ export interface BrandLogoProps {
 }
 
 /**
- * Text logo: "blink / blink" stacked in a yellow block with a crown. A
- * stand-in until an SVG logo file exists — swap this component's body for an
- * <Image> of it and every usage updates.
+ * The blink blink logo, `public/images/logo.png` (1672 × 400, transparent
+ * background, so it works on the white navbar and the dark footer). Set by
+ * height; the width follows the picture's own shape.
  */
 export default function BrandLogo({ size = "sm", className }: BrandLogoProps) {
   return (
-    <span
-      className={cn(
-        "relative inline-flex flex-col items-start rounded-md bg-primary font-black leading-[0.85] tracking-[-0.06em] text-ink",
-        size === "sm" ? "px-2 pb-1 pt-1.5 text-[17px]" : "px-4 pb-3 pt-4 text-[34px]",
-        className
-      )}
-    >
-      <Crown
-        aria-hidden="true"
-        className={cn("absolute fill-ink text-ink", size === "sm" ? "-top-1.5 right-1 h-3 w-3" : "-top-3 right-2 h-6 w-6")}
-        strokeWidth={2}
-      />
-      <span>blink</span>
-      <span>blink</span>
-    </span>
+    <Image
+      src="/images/logo.png"
+      alt="blink blink"
+      width={1672}
+      height={400}
+      priority={size === "sm"}
+      sizes={size === "sm" ? "160px" : "240px"}
+      className={cn("block w-auto", size === "sm" ? "h-8 lg:h-9" : "h-14", className)}
+    />
   );
 }

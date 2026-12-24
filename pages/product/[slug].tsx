@@ -23,6 +23,8 @@ import { cn, discountPercent, formatPrice } from "@/lib/utils";
 import { useAppDispatch } from "@/store/hooks";
 import { addToCart } from "@/store/slices/cartSlice";
 import type { Product, ProductCategory } from "@/types/product";
+import { applyStock } from "@/lib/orders";
+import { getStockMap } from "@/lib/server/stock";
 
 interface ProductPageProps {
   /** Every color of the model; the first is shown until a color is picked. */
@@ -239,6 +241,16 @@ export const getStaticPaths: GetStaticPaths = async () => ({
   fallback: "blocking",
 });
 
+/** Live stock for sold-out labels; a database hiccup must not break the page (the sheet's values are used). */
+async function loadStock(): Promise<Map<string, number | null> | null> {
+  try {
+    return await getStockMap();
+  } catch (error) {
+    console.error("[product] stock unavailable:", error);
+    return null;
+  }
+}
+
 export const getStaticProps: GetStaticProps<ProductPageProps> = async ({ params }) => {
   const slug = String(params?.slug);
   const variants = getModel(slug);
@@ -251,12 +263,13 @@ export const getStaticProps: GetStaticProps<ProductPageProps> = async ({ params 
   }
 
   const first = variants[0]!;
+  const liveVariants = applyStock(variants, await loadStock());
   const related = onePerModel(listProducts({ category: first.category }))
     .filter((candidate) => modelSlug(candidate) !== slug)
     .slice(0, 8);
 
   return {
-    props: { variants, related },
+    props: { variants: liveVariants, related },
     revalidate: 60,
   };
 };

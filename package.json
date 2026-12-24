@@ -11,16 +11,19 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "photos": "node scripts/photos.mjs",
-    "photos:check": "node scripts/photos.mjs --check"
+    "photos:check": "node scripts/photos.mjs --check",
+    "db:setup": "node --env-file-if-exists=.env.local scripts/db-setup.mjs"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "@reduxjs/toolkit": "^2.2.7",
     "framer-motion": "^11.3.28",
     "lucide-react": "^0.436.0",
     "next": "14.2.5",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-redux": "^9.1.2"
+    "react-redux": "^9.1.2",
+    "stripe": "^23.4.0"
   },
   "devDependencies": {
     "@types/node": "^20.14.15",

@@ -133,5 +133,5 @@ export function buildSitemapXml(entries: SitemapEntry[]): string {
 }
 
 export function buildRobotsTxt(): string {
-  return ["User-agent: *", "Allow: /", "Disallow: /api/", "", `Sitemap: ${absoluteUrl("/sitemap.xml")}`, ""].join("\n");
+  return ["User-agent: *", "Allow: /", "Disallow: /api/", "Disallow: /admin", "Disallow: /checkout", "", `Sitemap: ${absoluteUrl("/sitemap.xml")}`, ""].join("\n");
 }

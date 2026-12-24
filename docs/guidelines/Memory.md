@@ -4,9 +4,14 @@ The project's running record: where things stand, what has been done, what
 is broken or fake, and what was changed and why. **Read this first; update
 it last.** Newest entries go at the top of each log.
 
-_Last updated: 4 Dec 2026_
+_Last updated: 19 Dec 2026_
 
 ## 1. Current status
+
+- **Real checkout built on `feat/checkout` (19 Dec 2026), not merged.**
+  Stripe Checkout, orders in Neon Postgres, Resend emails, `/admin`.
+  Waiting for the owner's Stripe, Resend and Neon keys before the
+  end-to-end test; see README → "Checkout and orders".
 
 - **Phases 1–4 are merged to `main`.** Phase 4 (editorial redesign and
   Men / Women / Classic collections, plus the development guidelines) went
@@ -29,8 +34,9 @@ Anything here must be replaced or confirmed before launch.
 | Product catalog (48 products: names, prices, ratings, review counts, features) | `lib/mockData.ts` | Invented for the demo |
 | Lifestyle photos (hero, promo, editorial tile) | `lib/images.ts` | Free Unsplash stock |
 | Free delivery over €50, 30-day returns | `lib/storeConfig.ts` | Shown to customers; not confirmed by the business |
-| "Secure Checkout" trust line | product page | No payment exists yet |
-| Checkout | `pages/checkout/index.tsx` | Demo: validates, clears the cart, shows a made-up order id. No payment, no order saved, no email |
+| Checkout keys | `.env.local`, Vercel env vars | Code is real (Stripe, database, emails) but no keys are set yet, so paying fails with "couldn't open the payment page". Test mode only until the business is registered |
+| Mock products in the cart | `lib/catalog.ts` → `getSellableProducts` | Still listed on the site; the checkout refuses them ("isn't available to buy online") |
+| Shipping countries: Spain only; €3.95 under €50 | `lib/storeConfig.ts` | Owner decision 19 Dec 2026 |
 | Newsletter signup | `components/sections/NewsletterSignup.tsx` | Validates and says thanks; the address is not stored or sent anywhere |
 | Account page | `pages/account.tsx` | "Coming soon" page |
 | Logo | `components/ui/BrandLogo.tsx` | Built from text; no logo file yet |

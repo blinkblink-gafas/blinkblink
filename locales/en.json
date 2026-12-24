@@ -182,6 +182,9 @@
     },
     "notFound": {
       "title": "blink blink — Page not found"
+    },
+    "admin": {
+      "title": "Admin"
     }
   },
   "categories": {
@@ -226,7 +229,7 @@
     "emptyMessage": "Find a pair you love and it'll show up here.",
     "continueShopping": "Continue shopping",
     "subtotal": "Subtotal",
-    "shippingNote": "Shipping and taxes are calculated at checkout.",
+    "shippingNote": "Prices include VAT. Shipping is added at checkout.",
     "checkout": "Checkout",
     "viewCart": "View full cart",
     "closeDrawer": "Close cart",
@@ -239,27 +242,30 @@
   },
   "checkout": {
     "heading": "Checkout",
-    "contactHeading": "Contact",
-    "shippingHeading": "Shipping address",
-    "fields": {
-      "fullName": "Full name",
-      "email": "Email",
-      "address": "Street address",
-      "city": "City",
-      "postalCode": "Postal code",
-      "country": "Country"
-    },
-    "required": "Required",
-    "invalidEmail": "Enter a valid email address",
     "summaryHeading": "Order summary",
-    "placeOrder": "Place order",
-    "paymentNote": "Payments aren't connected yet — placing an order here won't charge you.",
+    "shipping": "Shipping",
+    "shippingFree": "Free",
+    "total": "Total",
+    "vatNote": "Prices include VAT.",
+    "deliveryNote": "We deliver within Spain. You'll add your email and delivery address on the secure payment page.",
+    "pay": "Continue to payment",
+    "paying": "Opening secure payment…",
+    "secureNote": "Payment is handled securely by Stripe: card, Apple Pay, Google Pay and more. We never see your card details.",
+    "shippingName": "Standard delivery (Spain)",
+    "freeShippingName": "Free delivery (Spain)",
+    "errors": {
+      "outOfStock": "{name} just sold out. Remove it from your cart to continue.",
+      "unavailable": "{name} isn't available to buy online. Remove it from your cart to continue.",
+      "generic": "We couldn't open the payment page. Please try again in a moment."
+    },
     "emptyHeading": "Nothing to check out",
     "emptyMessage": "Your cart is empty."
   },
   "orderSuccess": {
-    "heading": "Order placed!",
-    "message": "Thanks — your order {orderId} is confirmed. This is a demo checkout, so no payment was taken.",
+    "heading": "Thank you for your order!",
+    "message": "Your order {orderId} is confirmed.",
+    "emailNote": "We've sent the details to {email}, and we'll email you again when it ships.",
+    "pendingMessage": "Your payment is being processed. We'll email you as soon as it's confirmed.",
     "continue": "Keep shopping"
   },
   "search": {
@@ -377,5 +383,73 @@
   "editorial": {
     "lineOne": "Made for",
     "lineTwo": "sunny days"
+  },
+  "emails": {
+    "orderSubject": "Your blink blink order {orderId}",
+    "orderHeading": "Thanks for your order!",
+    "orderIntro": "We've received your order {orderId} and are getting it ready. We'll email you again when it ships.",
+    "shippedSubject": "Your blink blink order {orderId} is on its way",
+    "shippedHeading": "Your order is on its way",
+    "shippedIntro": "Order {orderId} has left us and is on its way to you.",
+    "tracking": "Tracking: {carrier} {trackingNumber}",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "free": "Free",
+    "total": "Total (VAT included)",
+    "shipTo": "Delivering to",
+    "questions": "Questions about your order? Just reply to this email.",
+    "ownerSubject": "New order {orderId}: {total}"
+  },
+  "admin": {
+    "nav": {
+      "orders": "Orders",
+      "stock": "Stock",
+      "logout": "Log out",
+      "label": "Admin sections"
+    },
+    "noDatabase": "The order database isn't connected yet. Add it in Vercel → Storage (Neon), then run yarn db:setup.",
+    "login": {
+      "heading": "Shop admin",
+      "password": "Password",
+      "submit": "Log in",
+      "wrong": "Wrong password.",
+      "notConfigured": "The admin is off: set ADMIN_PASSWORD in the environment variables to turn it on."
+    },
+    "orders": {
+      "heading": "Orders",
+      "filterLabel": "Show",
+      "filterAll": "All",
+      "empty": "No orders here yet.",
+      "placed": "Placed {date}",
+      "shippedOn": "Shipped {date} · {carrier} {trackingNumber}",
+      "shipTo": "Ship to",
+      "contact": "Contact",
+      "items": "Items",
+      "total": "Total {amount} (shipping {shipping})",
+      "carrier": "Carrier",
+      "carrierPlaceholder": "e.g. Correos",
+      "tracking": "Tracking number",
+      "markShipped": "Mark shipped and email customer",
+      "shippedNotice": "Order {orderId} is marked shipped and the customer was emailed.",
+      "emailFailed": "Order {orderId} is marked shipped, but the email didn't send. Please contact the customer.",
+      "notFound": "That order wasn't waiting to ship.",
+      "missingFields": "Enter the carrier and tracking number.",
+      "status": {
+        "paid": "To ship",
+        "shipped": "Shipped",
+        "cancelled": "Cancelled"
+      }
+    },
+    "stock": {
+      "heading": "Stock",
+      "intro": "Units left per color. Orders lower these numbers automatically. Leave a box empty for \"not counted\": that color stays on sale and isn't lowered.",
+      "product": "Color",
+      "quantity": "Units left",
+      "notCounted": "Not counted",
+      "save": "Save",
+      "saveLabel": "Save stock for {name}",
+      "saved": "Saved {name}.",
+      "invalid": "Enter a whole number of 0 or more, or leave it empty."
+    }
   }
 }

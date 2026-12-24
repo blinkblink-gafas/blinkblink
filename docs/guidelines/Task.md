@@ -109,6 +109,28 @@ Goal: help Google find, understand and show every shoppable page.
 - [~] Site address set to `https://www.blinkblink.es` (`lib/site.ts`);
       `robots` and Twitter title/description/image tags on every page
 
+## Real checkout (Stripe, orders, emails, admin)
+
+Goal: customers pay for real, orders are saved, stock goes down, emails go
+out, and the owner ships from an admin page. Owner decisions (19 Dec 2026):
+Stripe only, €3.95 shipping under €50, guest checkout, stock in the database.
+
+- [x] Server-side pricing and stock check (`lib/orders.ts`); only the real
+      catalog can be bought (`getSellableProducts`)
+- [x] Stripe Checkout page: cards, wallets and Bizum when enabled; Spain
+      only; shipping from `storeConfig` (`pages/api/checkout/session.ts`)
+- [x] Webhook saves the order and lowers stock in one statement, once per
+      payment (`pages/api/stripe/webhook.ts`, `lib/server/orderStore.ts`)
+- [x] Order database schema and `yarn db:setup` (`db/schema.sql`)
+- [x] Order-confirmed page reads the order from Stripe
+- [x] Emails through Resend: confirmation, shipped with tracking, optional
+      owner copy (`lib/emails.ts`, `lib/server/mailer.ts`)
+- [x] Admin: password login, orders with "mark shipped", stock per color
+- [x] Product page shows sold out from live stock
+- [ ] Owner: Stripe, Resend and Neon accounts; keys in Vercel and `.env.local`
+- [ ] Stripe webhook endpoint for the live site; end-to-end test with test cards
+- [ ] Switch to live Stripe keys after the business is registered
+
 ## Backlog (not scheduled)
 
 Roughly in the order they unblock a real launch.
@@ -117,7 +139,6 @@ Roughly in the order they unblock a real launch.
 
 - [ ] Confirm store policies: free-delivery threshold, return window
 - [ ] Choose backend / commerce platform for products, stock and orders
-- [ ] Choose payment provider and shipping countries
 - [ ] Final brand assets: logo file, exact colors
 - [ ] Real product range, prices and photography
 - [ ] Final About page copy
@@ -125,7 +146,6 @@ Roughly in the order they unblock a real launch.
 ### Build
 
 - [ ] Connect `lib/catalog.ts` to the real backend; remove mock data
-- [ ] Real checkout: payment, order creation, confirmation email
 - [ ] Customer accounts: sign up, log in, order history
 - [ ] Newsletter: connect an email provider behind an API route
 - [ ] Help and legal pages: FAQ, shipping, returns, size guide, contact,

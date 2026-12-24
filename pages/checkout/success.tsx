@@ -5,8 +5,8 @@ import { PartyPopper } from "lucide-react";
 import Seo from "@/components/layout/Seo";
 import Button from "@/components/ui/Button";
 import Section from "@/components/ui/Section";
-import { useAppDispatch } from "@/store/hooks";
-import { clearCart } from "@/store/slices/cartSlice";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { clearCart, selectCartHydrated } from "@/store/slices/cartSlice";
 import { formatTranslation, useTranslation } from "@/lib/i18n";
 import { getStripe } from "@/lib/server/stripe";
 
@@ -24,11 +24,13 @@ interface OrderSuccessProps {
 const OrderSuccessPage: NextPage<OrderSuccessProps> = ({ orderId, email, paid }) => {
   const t = useTranslation();
   const dispatch = useAppDispatch();
+  const hydrated = useAppSelector(selectCartHydrated);
 
-  // The cart has been bought: empty it once the page is shown.
+  // The cart has been bought: empty it. Coming back from Stripe is a full page
+  // load, so wait for the saved cart to be restored or it would reappear.
   useEffect(() => {
-    dispatch(clearCart());
-  }, [dispatch]);
+    if (hydrated) dispatch(clearCart());
+  }, [dispatch, hydrated]);
 
   return (
     <>

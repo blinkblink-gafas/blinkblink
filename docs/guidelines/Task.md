@@ -127,8 +127,9 @@ Stripe only, €3.95 shipping under €50, guest checkout, stock in the database
       owner copy (`lib/emails.ts`, `lib/server/mailer.ts`)
 - [x] Admin: password login, orders with "mark shipped", stock per color
 - [x] Product page shows sold out from live stock
-- [ ] Owner: Stripe, Resend and Neon accounts; keys in Vercel and `.env.local`
-- [ ] Stripe webhook endpoint for the live site; end-to-end test with test cards
+- [x] Owner: Stripe, Resend and Neon accounts; keys in Vercel and `.env.local`
+- [x] End-to-end test locally with a Stripe test card
+- [ ] Stripe webhook endpoint for the live site, then a test order there
 - [ ] Switch to live Stripe keys after the business is registered
 
 ## Backlog (not scheduled)

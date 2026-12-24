@@ -133,7 +133,7 @@ Roughly in the order they unblock a real launch.
 - [ ] Cookie consent banner (needed in the EU once analytics are added)
 - [ ] Collections (curated groups of products) and a nav link for them
 - [ ] Product reviews shown on the product page
-- [ ] Default share image and favicon (needs a brand image)
+- [ ] Default share image (needs a brand image). Favicon done: `public/images/favicon.png`, linked in `pages/_document.tsx`
 - [ ] Submit the sitemap in Google Search Console once the site is live
 - [ ] More languages and currencies
 

@@ -73,7 +73,7 @@ pages/                 One file per route
 components/
   layout/                Site-wide chrome: Navbar, Footer, CartDrawer, Seo, Layout
   sections/              Page-sized blocks: Hero, Marquee, ProductCarousel,
-                         ShopByCategory, PromoBanner, NewsletterSignup, ProductGrid,
+                         ShopByCategory, StoreBanner, NewsletterSignup, ProductGrid,
                          ProductListing, FilterSidebar, ProductAccordion
   ui/                    Small reusable pieces: Button, Badge, Rating, ProductCard,
                          CategoryCard, EditorialTile, SectionHeading, Breadcrumbs,

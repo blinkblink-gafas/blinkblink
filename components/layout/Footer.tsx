@@ -1,7 +1,9 @@
+import { Instagram, Linkedin } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import BrandLogo from "@/components/ui/BrandLogo";
 import { formatTranslation, useTranslation } from "@/lib/i18n";
+import { SOCIAL_LINKS } from "@/lib/site";
 import type { LocaleStrings } from "@/types/locales";
 
 type FooterLinkKey = keyof LocaleStrings["footer"]["links"];
@@ -21,6 +23,11 @@ const helpLinks: Array<{ key: FooterLinkKey; href: string }> = [
   { key: "cart", href: "/cart" },
 ];
 
+const socialLinks = [
+  { key: "instagram", href: SOCIAL_LINKS.instagram, Icon: Instagram },
+  { key: "linkedin", href: SOCIAL_LINKS.linkedin, Icon: Linkedin },
+] as const;
+
 const companyLinks: Array<{ key: FooterLinkKey; href: string }> = [{ key: "about", href: "/about" }];
 
 export default function Footer() {
@@ -34,6 +41,21 @@ export default function Footer() {
             <BrandLogo size="lg" />
           </Link>
           <p className="mt-4 max-w-xs text-small text-white/70">{t.footer.tagline}</p>
+          <ul aria-label={t.footer.social.label} className="mt-6 flex gap-3">
+            {socialLinks.map(({ key, href, Icon }) => (
+              <li key={key}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t.footer.social[key]}
+                  className="grid h-11 w-11 place-items-center border border-white/25 text-white transition-colors hover:border-primary hover:bg-primary hover:text-ink"
+                >
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <FooterColumn heading={t.footer.shopHeading}>

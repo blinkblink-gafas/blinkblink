@@ -22,15 +22,33 @@ export function unsplash(photoId: string, width = 1200): string {
 }
 
 export const siteImages = {
-  /** Full-width homepage hero — a person wearing sunglasses, subject on the right. */
+  /**
+   * Homepage slideshow banners, 1926 × 660. The headline and button are part
+   * of each picture (left half); the same words live in `hero.slides` in
+   * `locales/en.json`, so change both together.
+   */
   hero: {
-    url: unsplash("1564086334005-5c65e4f9f242", 2000),
-    alt: "Woman in black cat-eye sunglasses among palm leaves",
+    women: {
+      url: "/images/banners/hero-women.png",
+      alt: "Woman wearing tortoiseshell blink sunglasses",
+    },
+    men: {
+      url: "/images/banners/hero-men.png",
+      alt: "Man wearing black blink sunglasses with orange lenses",
+    },
+    gifts: {
+      url: "/images/banners/hero-gifts.png",
+      alt: "Man and woman wearing blink sunglasses",
+    },
   },
-  /** "Wear your personality" banner. */
-  promo: {
-    url: unsplash("1619785690726-89c6b3bd3849", 1400),
-    alt: "Woman in a purple coat adjusting slim black sunglasses",
+  /**
+   * Store banner above the newsletter, 1920 × 673. The headline and address are
+   * part of the picture; the same words live in `storeBanner` in
+   * `locales/en.json`, so change both together.
+   */
+  store: {
+    url: "/images/banners/store.png",
+    alt: "The blink blink store in Barcelona. Visit our store today: Carrer de la Portaferrissa, 28, Ciutat Vella, 08002, Barcelona, Spain",
   },
   /** Editorial tile inside the category grid. */
   editorial: {

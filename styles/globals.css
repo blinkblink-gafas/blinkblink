@@ -73,6 +73,13 @@ a {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
+  /* Owner's choice: the selling-points strip keeps scrolling for everyone.
+     It pauses while the mouse is over it. */
+  .keep-motion {
+    animation-duration: 30s !important;
+    animation-iteration-count: infinite !important;
+  }
 }
 
 /* Two overlaid range inputs acting as one min/max slider (PriceRangeSlider).

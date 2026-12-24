@@ -32,14 +32,15 @@ Anything here must be replaced or confirmed before launch.
 | Item | Where | Note |
 |---|---|---|
 | Product catalog (48 products: names, prices, ratings, review counts, features) | `lib/mockData.ts` | Invented for the demo |
-| Lifestyle photos (hero, promo, editorial tile) | `lib/images.ts` | Free Unsplash stock |
+| Lifestyle photos (editorial tile) | `lib/images.ts` | Free Unsplash stock |
 | Free delivery over €50, 30-day returns | `lib/storeConfig.ts` | Shown to customers; not confirmed by the business |
-| Checkout keys | `.env.local`, Vercel env vars | Code is real (Stripe, database, emails) but no keys are set yet, so paying fails with "couldn't open the payment page". Test mode only until the business is registered |
+| Checkout keys | `.env.local`, Vercel env vars | Code is real (Stripe, database, emails) but uses test keys, and no payment has been completed end to end yet. The live site also needs its own `STRIPE_WEBHOOK_SECRET`. Test mode only until the business is registered |
 | Mock products in the cart | `lib/catalog.ts` → `getSellableProducts` | Still listed on the site; the checkout refuses them ("isn't available to buy online") |
 | Shipping countries: Spain only; €3.95 under €50 | `lib/storeConfig.ts` | Owner decision 19 Dec 2026 |
+| Customer reviews ("Real people. Real blinks.") | `locales/en.json` → `testimonials.items`, shown by `components/sections/Testimonials.tsx` | **Hidden: not on the homepage.** Sample reviews written for the design. Replace with real customer reviews (with their permission), then add `<Testimonials />` back to `pages/index.tsx` after `StoreBanner`. |
 | Newsletter signup | `components/sections/NewsletterSignup.tsx` | Validates and says thanks; the address is not stored or sent anywhere |
 | Account page | `pages/account.tsx` | "Coming soon" page |
-| Logo | `components/ui/BrandLogo.tsx` | Built from text; no logo file yet |
+| Logo | `public/images/logo.png`, shown by `components/ui/BrandLogo.tsx` | Owner's logo file (transparent PNG, 1672 × 400) |
 | Brand colors | `styles/globals.css` | Matched by eye to the reference designs |
 | About page copy | `locales/en.json` → `about` | Draft text |
 | Target users and success measures | `PRD.md` | Assumptions to confirm |

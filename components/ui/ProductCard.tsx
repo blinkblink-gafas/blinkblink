@@ -21,8 +21,9 @@ export interface ProductCardProps {
   priority?: boolean;
 }
 
-/** Color thumbnails shown under the photo before "+N". */
+/** Color thumbnails shown under the photo before "+N": fewer on phones, where cards are narrow. */
 const MAX_COLOR_THUMBS = 5;
+const MAX_COLOR_THUMBS_PHONE = 3;
 
 /**
  * One card per model. Under the photo are small photos of each color of the
@@ -40,6 +41,7 @@ export default function ProductCard({ product: initial, className, priority = fa
   const variants = getModelVariants(initial);
   const [product, setProduct] = useState(initial);
   const extraColors = variants.length - MAX_COLOR_THUMBS;
+  const extraColorsPhone = variants.length - MAX_COLOR_THUMBS_PHONE;
   const primaryImage = product.images[0];
   const discount = discountPercent(product.price, product.mrp);
   const firstBadge = product.badges?.find((badge) => badge !== "Sale");
@@ -108,7 +110,7 @@ export default function ProductCard({ product: initial, className, priority = fa
 
       {variants.length > 1 ? (
         <div className="relative z-20 mt-2 flex items-center justify-center gap-1" role="group" aria-label={formatTranslation(t.productPage.colorCount, { count: variants.length })}>
-          {variants.slice(0, MAX_COLOR_THUMBS).map((variant) => {
+          {variants.slice(0, MAX_COLOR_THUMBS).map((variant, index) => {
             const thumb = variant.images[0];
             const isShown = variant.id === product.id;
             return (
@@ -121,7 +123,8 @@ export default function ProductCard({ product: initial, className, priority = fa
                 aria-label={formatTranslation(t.productPage.colorOption, { frame: variant.colors[0] ?? "", lens: variant.lensColors[0] ?? "" })}
                 aria-pressed={isShown}
                 className={cn(
-                  "relative h-7 w-9 shrink-0 bg-white ring-1 ring-inset transition sm:h-8 sm:w-11",
+                  "relative h-6 w-8 shrink-0 bg-white ring-1 ring-inset transition sm:h-8 sm:w-11",
+                  index >= MAX_COLOR_THUMBS_PHONE && "hidden sm:block",
                   isShown ? "ring-ink" : "ring-ink/10 hover:ring-ink/40"
                 )}
               >
@@ -129,8 +132,13 @@ export default function ProductCard({ product: initial, className, priority = fa
               </button>
             );
           })}
+          {extraColorsPhone > 0 && (
+            <Link href={productHref(product)} className="px-1 text-[11px] font-semibold text-text-secondary hover:text-ink sm:hidden">
+              +{extraColorsPhone}
+            </Link>
+          )}
           {extraColors > 0 && (
-            <Link href={productHref(product)} className="px-1 text-[11px] font-semibold text-text-secondary hover:text-ink">
+            <Link href={productHref(product)} className="hidden px-1 text-[11px] font-semibold text-text-secondary hover:text-ink sm:inline">
               +{extraColors}
             </Link>
           )}
@@ -143,13 +151,13 @@ export default function ProductCard({ product: initial, className, priority = fa
         )
       )}
 
-      <div className="mt-2 flex items-end justify-between gap-3">
+      <div className="mt-2 flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
         <div className="min-w-0">
-          <h3 className="truncate font-display text-xl font-bold uppercase leading-none text-text-primary sm:text-[22px]">
+          <h3 className="font-display text-xl font-bold uppercase leading-none text-text-primary sm:text-[22px]">
             {product.name}
           </h3>
           {colorName && (
-            <p className="mt-1 truncate text-[11px] uppercase tracking-[0.04em] text-text-secondary">
+            <p className="mt-1 text-[11px] uppercase leading-snug tracking-[0.04em] text-text-secondary">
               {colorName}
               {product.lensColors[0] && ` / ${product.lensColors[0]}`}
             </p>

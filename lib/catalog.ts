@@ -47,6 +47,14 @@ export function listProducts({ category, q }: ProductQuery = {}): Product[] {
   return products;
 }
 
+/**
+ * Products that can actually be bought: the real catalog only. Mock products
+ * are browsable demo data and the checkout refuses them.
+ */
+export function getSellableProducts(): Product[] {
+  return realProducts;
+}
+
 export function getProduct(slug: string): Product | undefined {
   return allProducts.find((product) => product.slug === slug);
 }

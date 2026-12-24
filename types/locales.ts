@@ -212,28 +212,90 @@ export interface LocaleStrings {
   };
   checkout: {
     heading: string;
-    contactHeading: string;
-    shippingHeading: string;
-    fields: {
-      fullName: string;
-      email: string;
-      address: string;
-      city: string;
-      postalCode: string;
-      country: string;
-    };
-    required: string;
-    invalidEmail: string;
     summaryHeading: string;
-    placeOrder: string;
-    paymentNote: string;
+    shipping: string;
+    shippingFree: string;
+    total: string;
+    vatNote: string;
+    deliveryNote: string;
+    pay: string;
+    paying: string;
+    secureNote: string;
+    shippingName: string;
+    freeShippingName: string;
+    errors: {
+      outOfStock: string;
+      unavailable: string;
+      generic: string;
+    };
     emptyHeading: string;
     emptyMessage: string;
   };
   orderSuccess: {
     heading: string;
     message: string;
+    emailNote: string;
+    pendingMessage: string;
     continue: string;
+  };
+  emails: {
+    orderSubject: string;
+    orderHeading: string;
+    orderIntro: string;
+    shippedSubject: string;
+    shippedHeading: string;
+    shippedIntro: string;
+    tracking: string;
+    subtotal: string;
+    shipping: string;
+    free: string;
+    total: string;
+    shipTo: string;
+    questions: string;
+    ownerSubject: string;
+  };
+  admin: {
+    nav: { orders: string; stock: string; logout: string; label: string };
+    noDatabase: string;
+    login: {
+      heading: string;
+      password: string;
+      submit: string;
+      wrong: string;
+      notConfigured: string;
+    };
+    orders: {
+      heading: string;
+      filterLabel: string;
+      filterAll: string;
+      empty: string;
+      placed: string;
+      shippedOn: string;
+      shipTo: string;
+      contact: string;
+      items: string;
+      total: string;
+      carrier: string;
+      carrierPlaceholder: string;
+      tracking: string;
+      markShipped: string;
+      shippedNotice: string;
+      emailFailed: string;
+      notFound: string;
+      missingFields: string;
+      status: Record<"paid" | "shipped" | "cancelled", string>;
+    };
+    stock: {
+      heading: string;
+      intro: string;
+      product: string;
+      quantity: string;
+      notCounted: string;
+      save: string;
+      saveLabel: string;
+      saved: string;
+      invalid: string;
+    };
   };
   search: {
     heading: string;
@@ -303,6 +365,7 @@ export interface LocaleStrings {
     cart: { title: string };
     checkout: { title: string };
     orderSuccess: { title: string };
+    admin: { title: string };
     search: { title: string };
     wishlist: { title: string };
     account: { title: string };

@@ -182,10 +182,62 @@ page's second gallery tile) need a plain white background, since
 `photo-cutout` removes it. Once no `unsplash(...)` URLs remain, you can drop
 the `images.unsplash.com` entry from `next.config.js`.
 
+## Checkout and orders
+
+Customers pay on a **Stripe Checkout** page; the site never sees card details.
+
+1. `/checkout` shows the order and total. "Continue to payment" calls
+   `POST /api/checkout/session`, which re-prices the cart from the catalog
+   (only real products can be bought), checks stock and opens Stripe.
+2. Stripe collects email, delivery address (Spain only) and payment, then
+   calls `POST /api/stripe/webhook`. The webhook saves the order and lowers
+   stock in one database statement, and emails the customer (Resend).
+3. The shopper lands on `/checkout/success`, which reads the order from Stripe.
+4. The owner logs in at `/admin` to see orders, enter a tracking number
+   ("Mark shipped", which emails the customer) and set stock per color at
+   `/admin/stock`. A blank stock box means "not counted": still for sale.
+
+Shipping (€3.95 under €50, free from €50) and countries live in
+`lib/storeConfig.ts`.
+
+### Setup
+
+1. Copy `.env.example` to `.env.local` and fill it in; add the same
+   variables in Vercel → Settings → Environment Variables.
+2. Database: Vercel → Storage → create a Neon database and connect it to the
+   project (this sets `DATABASE_URL`), then run once:
+
+   ```bash
+   yarn db:setup   # creates the tables and a stock row per color (Node 22.9+)
+   ```
+
+   Run it again after adding models: new colors get a stock row, existing
+   counts are left alone.
+3. Stripe webhook for the live site: Stripe → Developers → Webhooks → add
+   endpoint `https://www.blinkblink.es/api/stripe/webhook` with the events
+   `checkout.session.completed` and `checkout.session.async_payment_succeeded`.
+   Put its signing secret in `STRIPE_WEBHOOK_SECRET` (Vercel).
+4. Webhook while developing locally, with the
+   [Stripe CLI](https://docs.stripe.com/stripe-cli):
+
+   ```bash
+   stripe listen --forward-to localhost:3000/api/stripe/webhook
+   ```
+
+   It prints a `whsec_...` secret for `.env.local`. Pay with the test card
+   `4242 4242 4242 4242`, any future date and any CVC.
+5. Emails: in Resend, verify the `blinkblink.es` domain (DNS records at
+   GoDaddy). Without `RESEND_API_KEY` orders still work; emails are skipped
+   with a log line.
+
+Test keys (`sk_test_...`) take no real money. Switch to live keys only once
+the business is registered.
+
 ## Store settings
 
 `lib/storeConfig.ts` holds the currency, free-delivery threshold (€50),
-return window (30 days) and products per page (12). The delivery and returns
+shipping price below it (€3.95), delivery countries, return window
+(30 days) and products per page (12). The delivery and returns
 figures are **placeholders** shown to customers on the homepage, product
 page and cart — confirm them before launch.
 

@@ -21,8 +21,10 @@ const ACCENTS = [
  * thin progress line underneath. Each card links to the frame the customer
  * wears. The reviews live in `testimonials.items` in `locales/en.json`.
  *
- * PLACEHOLDER: the reviews are samples. Replace them with real customer
- * reviews (with permission) before launch; see docs/guidelines/Memory.md.
+ * NOT SHOWN ANYWHERE YET: the reviews are samples, and made-up reviews must
+ * not be presented as real. Before adding this section back to
+ * `pages/index.tsx` (after StoreBanner), replace them with real customer
+ * reviews (with permission); see docs/guidelines/Memory.md.
  */
 export default function Testimonials() {
   const t = useTranslation();

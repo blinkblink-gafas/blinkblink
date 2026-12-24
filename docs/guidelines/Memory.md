@@ -31,7 +31,7 @@ Anything here must be replaced or confirmed before launch.
 | Free delivery over €50, 30-day returns | `lib/storeConfig.ts` | Shown to customers; not confirmed by the business |
 | "Secure Checkout" trust line | product page | No payment exists yet |
 | Checkout | `pages/checkout/index.tsx` | Demo: validates, clears the cart, shows a made-up order id. No payment, no order saved, no email |
-| Customer reviews ("Real people. Real blinks.") | `locales/en.json` → `testimonials.items`, shown by `components/sections/Testimonials.tsx` | Sample reviews written for the design. Replace with real customer reviews (with their permission) before launch. |
+| Customer reviews ("Real people. Real blinks.") | `locales/en.json` → `testimonials.items`, shown by `components/sections/Testimonials.tsx` | **Hidden: not on the homepage.** Sample reviews written for the design. Replace with real customer reviews (with their permission), then add `<Testimonials />` back to `pages/index.tsx` after `StoreBanner`. |
 | Newsletter signup | `components/sections/NewsletterSignup.tsx` | Validates and says thanks; the address is not stored or sent anywhere |
 | Account page | `pages/account.tsx` | "Coming soon" page |
 | Logo | `public/images/logo.png`, shown by `components/ui/BrandLogo.tsx` | Owner's logo file (transparent PNG, 1672 × 400) |
